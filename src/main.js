@@ -12,6 +12,10 @@ const escapeHtml = (value = '') => String(value).replace(/[&<>"']/g, (character)
   "'": '&#39;',
 })[character])
 const safeHref = (value) => /^(mailto:|#)/.test(value) ? escapeHtml(value) : '#'
+const safePhoto = (value) => typeof value === 'string' && /^data:image\/(?:webp|jpeg);base64,[A-Za-z0-9+/]+={0,2}$/.test(value)
+const profilePhoto = safePhoto(cv.identity.photo)
+  ? `<img src="${escapeHtml(cv.identity.photo)}" alt="Portrait de ${escapeHtml(cv.identity.name)}" width="80" height="80" class="size-16 rounded-full object-cover ring-2 ring-lime-300 sm:size-20" />`
+  : ''
 const icon = (path) => `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" class="size-4 shrink-0" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="${path}" /></svg>`
 const detailsList = (details) => `<ul class="mt-4 space-y-2.5 text-sm leading-6 text-slate-600">${details.map((detail) => `<li class="flex gap-3">${icon('M5 12h14m-6-6 6 6-6 6')}<span>${escapeHtml(detail)}</span></li>`).join('')}</ul>`
 const sectionHeading = (title, number, id) => `
@@ -91,7 +95,7 @@ document.querySelector('#app').innerHTML = `
       <div class="mx-auto grid max-w-6xl gap-10 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-[1fr_auto] lg:items-end lg:gap-16 lg:px-10 lg:py-28">
         <div data-aos="fade-up">
           <p class="mb-5 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-lime-300 print:text-slate-700"><span class="size-2 rounded-full bg-lime-400 print:bg-teal-800"></span>${escapeHtml(cv.identity.location)} <span class="text-teal-300 print:text-slate-500">/</span> ${escapeHtml(cv.identity.mobility)}</p>
-          <h1 class="max-w-4xl text-4xl font-semibold leading-[1.08] tracking-tight sm:text-6xl lg:text-7xl print:text-black">${escapeHtml(cv.identity.name)}<span class="text-lime-300 print:text-teal-800">.</span></h1>
+          <h1 class="flex max-w-4xl flex-wrap items-center gap-x-3 gap-y-2 text-4xl font-semibold leading-[1.08] tracking-tight sm:text-6xl lg:text-7xl print:text-black"><span>${escapeHtml(cv.identity.name)}</span>${profilePhoto}<span class="text-lime-300 print:text-teal-800">.</span></h1>
           <p class="mt-6 max-w-3xl text-lg font-medium leading-relaxed text-teal-50 sm:text-2xl print:text-slate-800">${escapeHtml(cv.identity.target)}</p>
           <p class="mt-5 max-w-2xl text-sm leading-6 text-teal-100 sm:text-base print:text-slate-700">${escapeHtml(cv.identity.tagline)}</p>
         </div>
@@ -162,6 +166,12 @@ document.querySelector('#app').innerHTML = `
       </div>
     </section>
   </main>
+  <footer class="border-t border-slate-200 bg-white">
+    <div class="mx-auto flex max-w-6xl flex-col gap-3 px-5 py-5 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-10">
+      <span>${escapeHtml(cv.identity.name)} · CV</span>
+      <a href="./mentions-legales.html" class="w-fit font-medium text-teal-800 underline underline-offset-4 hover:text-teal-950 focus-visible:outline-2 focus-visible:outline-teal-700">Mentions légales</a>
+    </div>
+  </footer>
 `
 
 document.querySelectorAll('[data-aos]').forEach((element) => element.classList.add('print:!transition-none'))
