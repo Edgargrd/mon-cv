@@ -1,6 +1,10 @@
 import './style.css'
 import AOS from 'aos'
 import 'aos/dist/aos.css'
+import { gsap } from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+
+gsap.registerPlugin(ScrollTrigger)
 
 const cv = JSON.parse(document.querySelector('#cv-data').textContent)
 const initials = cv.identity.name.split(/\s+/).map((part) => part[0]).join('')
@@ -14,7 +18,7 @@ const escapeHtml = (value = '') => String(value).replace(/[&<>"']/g, (character)
 const safeHref = (value) => /^(mailto:|#)/.test(value) ? escapeHtml(value) : '#'
 const safePhoto = (value) => typeof value === 'string' && /^data:image\/(?:webp|jpeg);base64,[A-Za-z0-9+/]+={0,2}$/.test(value)
 const profilePhoto = safePhoto(cv.identity.photo)
-  ? `<figure class="relative order-1 mx-auto size-40 rounded-2xl border-2 border-accent bg-white/10 p-1 shadow-[0_0_36px_#4f46e566] sm:size-52 lg:order-2 lg:size-64 print:shadow-none"><img src="${escapeHtml(cv.identity.photo)}" alt="Portrait de ${escapeHtml(cv.identity.name)}" width="400" height="400" class="aspect-square size-full rounded-xl object-cover object-center ring-1 ring-white/50" /></figure>`
+  ? `<figure data-gsap-intro class="relative order-1 mx-auto size-40 rounded-2xl border-2 border-accent bg-white/10 p-1 shadow-[0_0_36px_#4f46e566] sm:size-52 lg:order-2 lg:size-64 print:!opacity-100 print:!transform-none print:shadow-none"><img src="${escapeHtml(cv.identity.photo)}" alt="Portrait de ${escapeHtml(cv.identity.name)}" width="400" height="400" class="aspect-square size-full rounded-xl object-cover object-center ring-1 ring-white/50" /></figure>`
   : ''
 const heroLayoutClass = profilePhoto
   ? 'grid grid-cols-1 items-center gap-8 px-5 py-14 sm:px-8 sm:py-20 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-16 lg:px-10 lg:py-24'
@@ -24,7 +28,7 @@ const heroContentClass = profilePhoto
   : 'w-full text-center'
 const heroParagraphAlignment = profilePhoto ? 'mx-auto lg:mx-0' : 'mx-auto'
 const heroDesktopAlignment = profilePhoto ? 'lg:justify-start' : 'lg:justify-center'
-const highlightBadges = cv.highlights.map((highlight) => `<li class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-2 text-xs font-semibold leading-4 text-white backdrop-blur print:border-slate-300 print:bg-slate-50 print:text-primary"><span aria-hidden="true" class="size-1.5 shrink-0 rounded-full bg-indigo-200 print:bg-accent"></span>${escapeHtml(highlight)}</li>`).join('')
+const highlightBadges = cv.highlights.map((highlight) => `<li data-gsap-intro class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-2 text-xs font-semibold leading-4 text-white backdrop-blur print:!opacity-100 print:!transform-none print:border-slate-300 print:bg-slate-50 print:text-primary"><span aria-hidden="true" class="size-1.5 shrink-0 rounded-full bg-indigo-200 print:bg-accent"></span>${escapeHtml(highlight)}</li>`).join('')
 const icon = (path) => `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" class="size-4 shrink-0" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="${path}" /></svg>`
 const detailsList = (details) => `<ul class="mt-4 space-y-2.5 text-sm leading-6 text-slate-600">${details.map((detail) => `<li class="flex gap-3">${icon('M5 12h14m-6-6 6 6-6 6')}<span>${escapeHtml(detail)}</span></li>`).join('')}</ul>`
 const sectionHeading = (title, number, id) => `
@@ -34,7 +38,8 @@ const sectionHeading = (title, number, id) => `
   </div>`
 
 const projectCards = cv.projects.map((project, index) => `
-  <article class="group rounded-lg border border-slate-200 bg-white p-5 transition-colors hover:border-accent/40 sm:p-7 print:!transition-none" data-aos="fade-up" data-aos-delay="${index * 100}">
+  <article class="group relative rounded-lg border border-slate-200 bg-white p-5 transition-colors hover:border-accent/40 sm:p-7 print:!opacity-100 print:!transform-none print:!transition-none" data-gsap-timeline-item>
+    <span aria-hidden="true" class="absolute -left-[28px] top-7 size-2.5 rounded-full border-2 border-accent bg-white"></span>
     <div class="flex flex-wrap items-center justify-between gap-3">
       <span class="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-accent"><span class="size-2 rounded-full bg-accent"></span>${escapeHtml(project.year)}</span>
       <span class="text-xs font-medium text-slate-500">${escapeHtml(project.focus)}</span>
@@ -45,8 +50,8 @@ const projectCards = cv.projects.map((project, index) => `
   </article>`).join('')
 
 const experienceItems = cv.experience.map((item) => `
-  <article class="relative border-l border-slate-200 pb-9 pl-6 last:pb-0 print:!transition-none" data-aos="fade-up">
-    <span class="absolute -left-[5px] top-1 size-2.5 rounded-full border-2 border-accent bg-white"></span>
+  <article class="relative pb-9 pl-6 last:pb-0 print:!opacity-100 print:!transform-none print:!transition-none" data-gsap-timeline-item>
+    <span aria-hidden="true" class="absolute -left-[28px] top-1 size-2.5 rounded-full border-2 border-accent bg-white"></span>
     <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
       <h3 class="text-lg font-semibold text-primary">${escapeHtml(item.role)}</h3>
       <span class="font-mono text-xs text-slate-500">${escapeHtml(item.dates)}</span>
@@ -65,12 +70,18 @@ const educationItems = cv.education.map((item, index) => `
     <p class="mt-3 text-sm leading-6 text-slate-600">${escapeHtml(item.details)}</p>
   </article>`).join('')
 
+const skillIndicatorFill = (level) => ({
+  'Mise en pratique': 0.62,
+  'Pratique appliquée': 0.78,
+  'Autonomie opérationnelle': 0.9,
+}[level] ?? 0.7)
 const skillCards = cv.skills.map((skill, index) => `
   <article class="rounded-lg border border-slate-200 bg-white p-5 sm:p-6 print:!transition-none" data-aos="fade-up" data-aos-delay="${index * 75}">
     <div class="flex flex-wrap items-start justify-between gap-3">
       <h3 class="max-w-sm text-lg font-semibold leading-snug text-primary">${escapeHtml(skill.category)}</h3>
       <span class="rounded-full bg-accent/10 px-3 py-1 text-xs font-semibold text-accent">${escapeHtml(skill.level)}</span>
     </div>
+    <div aria-hidden="true" class="mt-4 h-1.5 overflow-hidden rounded-full bg-slate-100 print:bg-slate-200"><span data-skill-fill="${skillIndicatorFill(skill.level)}" class="block size-full origin-left scale-x-100 rounded-full bg-accent print:!transform-none"></span></div>
     <ul class="mt-5 flex flex-wrap gap-2">${skill.items.map((item) => `<li class="rounded border border-slate-200 px-2.5 py-1.5 text-xs leading-4 text-slate-700">${escapeHtml(item)}</li>`).join('')}</ul>
   </article>`).join('')
 
@@ -102,12 +113,12 @@ document.querySelector('#app').innerHTML = `
     <header class="relative isolate scroll-mt-20 bg-gradient-to-br from-primary via-primary to-indigo-950 text-white print:bg-white print:bg-none print:text-black">
       <div aria-hidden="true" class="absolute inset-0 -z-10 opacity-20 [background-image:linear-gradient(to_right,#c7d2fe20_1px,transparent_1px),linear-gradient(to_bottom,#c7d2fe20_1px,transparent_1px)] [background-size:48px_48px]"></div>
       <div class="mx-auto max-w-6xl ${heroLayoutClass}">
-        <div class="${heroContentClass}" data-aos="fade-up">
-          <h1 class="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-4xl font-semibold leading-[1.08] tracking-tight sm:text-6xl lg:text-7xl ${heroDesktopAlignment} print:text-black"><span>${escapeHtml(cv.identity.name)}</span><span class="text-indigo-200 print:text-accent">.</span></h1>
-          <p class="${heroParagraphAlignment} mt-6 max-w-3xl text-lg font-medium leading-relaxed text-indigo-100 sm:text-2xl print:text-slate-800">${escapeHtml(cv.identity.target)}</p>
-          <p class="${heroParagraphAlignment} mt-5 max-w-2xl text-sm leading-6 text-indigo-100 sm:text-base print:text-slate-700">${escapeHtml(cv.identity.tagline)}</p>
+        <div class="${heroContentClass}">
+          <h1 data-gsap-intro class="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-4xl font-semibold leading-[1.08] tracking-tight sm:text-6xl lg:text-7xl ${heroDesktopAlignment} print:!opacity-100 print:!transform-none print:text-black"><span>${escapeHtml(cv.identity.name)}</span><span class="text-indigo-200 print:text-accent">.</span></h1>
+          <p data-gsap-intro class="${heroParagraphAlignment} mt-6 max-w-3xl text-lg font-medium leading-relaxed text-indigo-100 sm:text-2xl print:!opacity-100 print:!transform-none print:text-slate-800">${escapeHtml(cv.identity.target)}</p>
+          <p data-gsap-intro class="${heroParagraphAlignment} mt-5 max-w-2xl text-sm leading-6 text-indigo-100 sm:text-base print:!opacity-100 print:!transform-none print:text-slate-700">${escapeHtml(cv.identity.tagline)}</p>
           <ul class="mt-7 flex flex-wrap justify-center gap-2.5 ${heroDesktopAlignment}">${highlightBadges}</ul>
-          <div class="mt-7 flex flex-wrap items-center justify-center gap-3 ${heroDesktopAlignment} print:hidden" data-aos="fade-up" data-aos-delay="150">
+          <div data-gsap-intro class="mt-7 flex flex-wrap items-center justify-center gap-3 ${heroDesktopAlignment} print:hidden">
           <a href="mailto:${encodeURIComponent(cv.identity.email)}" class="inline-flex items-center gap-2 rounded bg-accent px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">${icon('M4 6h16v12H4zM4 7l8 6 8-6')}Écrire un e-mail</a>
           <a href="#projets" class="inline-flex items-center gap-2 rounded border border-indigo-200/50 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Voir les projets ${icon('M5 12h14m-6-6 6 6-6 6')}</a>
           </div>
@@ -127,14 +138,20 @@ document.querySelector('#app').innerHTML = `
     <section id="projets" class="scroll-mt-24 bg-background" aria-labelledby="projects-title">
       <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20 lg:px-10">
         ${sectionHeading(cv.sections.projects, '01', 'projects-title')}
-        <div class="grid gap-5 lg:grid-cols-2">${projectCards}</div>
+        <div class="relative max-w-4xl pl-8" data-gsap-timeline="projects">
+          <span aria-hidden="true" class="absolute bottom-2 left-2 top-2 w-px origin-top scale-y-100 bg-accent/60 print:!transform-none" data-timeline-line></span>
+          <div class="space-y-5">${projectCards}</div>
+        </div>
       </div>
     </section>
 
     <section id="experiences" class="scroll-mt-24" aria-labelledby="experience-title">
       <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20 lg:px-10">
         ${sectionHeading(cv.sections.experience, '02', 'experience-title')}
-        <div class="max-w-4xl">${experienceItems}</div>
+        <div class="relative max-w-4xl pl-8" data-gsap-timeline="experience">
+          <span aria-hidden="true" class="absolute bottom-2 left-2 top-2 w-px origin-top scale-y-100 bg-accent/60 print:!transform-none" data-timeline-line></span>
+          <div>${experienceItems}</div>
+        </div>
       </div>
     </section>
 
@@ -201,4 +218,49 @@ AOS.init({
   once: true,
   offset: 70,
   disable: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+})
+
+const motionMedia = gsap.matchMedia()
+motionMedia.add({
+  reduceMotion: '(prefers-reduced-motion: reduce)',
+  fullMotion: '(prefers-reduced-motion: no-preference)',
+}, ({ conditions }) => {
+  if (conditions.reduceMotion || !conditions.fullMotion) return
+
+  gsap.fromTo('[data-gsap-intro]',
+    { opacity: 0.68, y: 10 },
+    { opacity: 1, y: 0, duration: 0.36, stagger: 0.045, ease: 'power2.out', clearProps: 'transform,opacity' },
+  )
+
+  const skillFills = gsap.utils.toArray('[data-skill-fill]')
+  gsap.set(skillFills, { scaleX: 0 })
+  skillFills.forEach((fill) => {
+    gsap.to(fill, {
+      scaleX: Number(fill.dataset.skillFill),
+      duration: 0.72,
+      ease: 'power2.out',
+      scrollTrigger: { trigger: '#competences', start: 'top 80%', once: true },
+    })
+  })
+
+  gsap.utils.toArray('[data-gsap-timeline]').forEach((timeline) => {
+    const line = timeline.querySelector('[data-timeline-line]')
+    const cards = timeline.querySelectorAll('[data-gsap-timeline-item]')
+
+    gsap.set(line, { scaleY: 0 })
+    gsap.to(line, {
+      scaleY: 1,
+      ease: 'none',
+      scrollTrigger: { trigger: timeline, start: 'top 78%', end: 'bottom 38%', scrub: 0.25 },
+    })
+    gsap.set(cards, { opacity: 0.76, y: 10 })
+    gsap.to(cards, {
+      opacity: 1,
+      y: 0,
+      duration: 0.4,
+      stagger: 0.065,
+      ease: 'power2.out',
+      scrollTrigger: { trigger: timeline, start: 'top 82%', once: true },
+    })
+  })
 })
