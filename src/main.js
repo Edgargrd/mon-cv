@@ -14,13 +14,56 @@ import {
   Languages,
   Mail,
   MapPin,
+  Moon,
   Printer,
+  QrCode,
+  Sun,
   UserRound,
+  X,
 } from 'lucide'
+import QRCode from 'qrcode'
 
 gsap.registerPlugin(ScrollTrigger)
 
 const cv = JSON.parse(document.querySelector('#cv-data').textContent)
+const themePreferenceKey = 'edgar-cv-theme'
+const systemThemePreference = window.matchMedia('(prefers-color-scheme: dark)')
+let savedTheme = ''
+try {
+  savedTheme = localStorage.getItem(themePreferenceKey) || ''
+} catch {}
+let currentTheme = savedTheme === 'dark' || savedTheme === 'light'
+  ? savedTheme
+  : systemThemePreference.matches ? 'dark' : 'light'
+document.documentElement.classList.toggle('dark', currentTheme === 'dark')
+
+const publicUrl = (() => {
+  try {
+    const url = new URL(cv.publicUrl)
+    return url.protocol === 'https:' ? url.href : ''
+  } catch {
+    return ''
+  }
+})()
+const makeQrSvg = (url) => {
+  const { modules } = QRCode.create(url, { errorCorrectionLevel: 'M' })
+  const quietZone = 4
+  const viewSize = modules.size + quietZone * 2
+  const paths = []
+
+  for (let row = 0; row < modules.size; row += 1) {
+    let column = 0
+    while (column < modules.size) {
+      while (column < modules.size && !modules.get(row, column)) column += 1
+      const start = column
+      while (column < modules.size && modules.get(row, column)) column += 1
+      if (start < column) paths.push(`M${start + quietZone} ${row + quietZone}h${column - start}v1h-${column - start}z`)
+    }
+  }
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${viewSize} ${viewSize}" role="img" aria-label="QR code vers le CV en ligne" shape-rendering="crispEdges" class="size-full"><path fill="#fff" d="M0 0h${viewSize}v${viewSize}H0z"/><path fill="#0F172A" d="${paths.join('')}"/></svg>`
+}
+const qrSvg = publicUrl ? makeQrSvg(publicUrl) : ''
 const initials = cv.identity.name.split(/\s+/).map((part) => part[0]).join('')
 const escapeHtml = (value = '') => String(value).replace(/[&<>"']/g, (character) => ({
   '&': '&amp;',
@@ -29,6 +72,9 @@ const escapeHtml = (value = '') => String(value).replace(/[&<>"']/g, (character)
   '"': '&quot;',
   "'": '&#39;',
 })[character])
+const printQr = publicUrl
+  ? `<aside class="hidden items-center gap-4 border-t border-slate-300 pt-4 print:flex print:break-inside-avoid"><div class="size-24 shrink-0 rounded bg-white p-1 print:size-28">${qrSvg}</div><div><p class="font-semibold text-primary">Version interactive en ligne</p><p class="mt-1 break-all text-xs text-slate-600">${escapeHtml(publicUrl)}</p></div></aside>`
+  : ''
 const lucideIcon = (iconNode, className = 'size-5') => `<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="${className} shrink-0">${iconNode.map(([tag, attributes]) => `<${tag} ${Object.entries(attributes).map(([name, value]) => `${name}="${escapeHtml(value)}"`).join(' ')} />`).join('')}</svg>`
 const safeHref = (value) => /^(mailto:|#)/.test(value) ? escapeHtml(value) : '#'
 const safeExternalHref = (value) => {
@@ -136,6 +182,7 @@ document.querySelector('#app').innerHTML = `
       <a href="#accueil" class="shrink-0 py-3 text-sm font-bold tracking-tight text-primary focus-visible:outline-2 focus-visible:outline-accent" aria-label="${escapeHtml(cv.identity.name)}, accueil">${escapeHtml(initials)}<span class="text-accent">.</span></a>
       <div class="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto py-1 [scrollbar-width:none]">${navigation}</div>
       <button id="print-cv" type="button" class="inline-flex shrink-0 items-center gap-2 rounded bg-primary px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:px-4 sm:text-sm" aria-label="Imprimer ou enregistrer le CV en PDF">${lucideIcon(Printer, 'size-4 text-indigo-200')}<span class="hidden sm:inline">Imprimer / PDF</span><span class="sm:hidden">PDF</span></button>
+      <button id="theme-toggle" type="button" class="inline-flex size-9 shrink-0 items-center justify-center rounded border border-slate-200 text-accent transition-colors hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent dark:border-slate-700 dark:hover:bg-slate-800" aria-label="Activer le thème sombre" title="Activer le thème sombre">${lucideIcon(currentTheme === 'dark' ? Sun : Moon, 'size-4')}<span class="sr-only">Activer le thème sombre</span></button>
     </div>
   </nav>
 
@@ -226,9 +273,21 @@ document.querySelector('#app').innerHTML = `
           </div>
         </div>
         <a href="mailto:${encodeURIComponent(cv.identity.email)}" class="inline-flex w-fit items-center gap-2 rounded bg-accent px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white print:hidden">${lucideIcon(Mail, 'size-4 text-white')}Contacter ${escapeHtml(cv.identity.name)}</a>
+        <button id="share-cv" type="button" aria-haspopup="dialog" aria-controls="share-dialog" class="inline-flex w-fit items-center gap-2 rounded border border-indigo-200/50 px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white print:hidden">${lucideIcon(QrCode, 'size-4 text-indigo-200')}Partager / QR code</button>
+        ${printQr}
       </div>
     </section>
   </main>
+  <dialog id="share-dialog" aria-labelledby="share-dialog-title" class="m-auto max-h-[90vh] w-[min(92vw,26rem)] overflow-y-auto rounded-xl border border-slate-200 bg-white p-0 text-primary shadow-xl backdrop:bg-primary/60 dark:border-slate-700 dark:bg-surface print:hidden">
+    <div class="p-5 sm:p-6">
+      <div class="mb-5 flex items-start justify-between gap-4">
+        <div><p class="text-xs font-semibold uppercase tracking-widest text-accent">Partager</p><h2 id="share-dialog-title" class="mt-1 text-xl font-semibold">CV en ligne</h2></div>
+        <button id="close-share" type="button" class="inline-flex size-9 items-center justify-center rounded border border-slate-200 text-slate-600 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-accent dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800" aria-label="Fermer la fenêtre de partage">${lucideIcon(X, 'size-4')}</button>
+      </div>
+      ${publicUrl ? `<div class="mx-auto aspect-square w-56 rounded-lg border border-slate-200 bg-white p-3 sm:w-64">${qrSvg}</div><p class="mt-4 text-center text-sm font-semibold text-primary">Version interactive en ligne</p><a href="${escapeHtml(publicUrl)}" class="mt-1 block break-all text-center text-xs text-accent underline underline-offset-2" target="_blank" rel="noopener noreferrer">${escapeHtml(publicUrl)}</a>` : `<p class="rounded-lg bg-slate-50 p-4 text-sm leading-6 text-slate-600 dark:bg-slate-800 dark:text-slate-300">Ajoute l’URL publique HTTPS dans <a href="./admin.html" class="font-semibold text-accent underline underline-offset-2">l’éditeur du CV</a> pour générer un QR code partageable.</p>`}
+      <button id="close-share-footer" type="button" class="mt-6 w-full rounded bg-primary px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">Fermer</button>
+    </div>
+  </dialog>
   <footer class="border-t border-slate-200 bg-background">
     <div class="mx-auto flex max-w-6xl flex-col gap-3 px-5 py-5 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-10">
       <span>${escapeHtml(cv.identity.name)} · CV</span>
@@ -239,6 +298,37 @@ document.querySelector('#app').innerHTML = `
 
 document.querySelectorAll('[data-aos]').forEach((element) => element.classList.add('print:!transition-none'))
 document.querySelector('#print-cv').addEventListener('click', () => window.print())
+const themeToggle = document.querySelector('#theme-toggle')
+const updateThemeToggle = () => {
+  const label = currentTheme === 'dark' ? 'Activer le thème clair' : 'Activer le thème sombre'
+  themeToggle.setAttribute('aria-label', label)
+  themeToggle.title = label
+  themeToggle.innerHTML = `${lucideIcon(currentTheme === 'dark' ? Sun : Moon, 'size-4')}<span class="sr-only">${escapeHtml(label)}</span>`
+}
+updateThemeToggle()
+themeToggle.addEventListener('click', () => {
+  currentTheme = currentTheme === 'dark' ? 'light' : 'dark'
+  savedTheme = currentTheme
+  document.documentElement.classList.toggle('dark', currentTheme === 'dark')
+  try {
+    localStorage.setItem(themePreferenceKey, currentTheme)
+  } catch {}
+  updateThemeToggle()
+})
+systemThemePreference.addEventListener('change', (event) => {
+  if (savedTheme) return
+  currentTheme = event.matches ? 'dark' : 'light'
+  document.documentElement.classList.toggle('dark', event.matches)
+  updateThemeToggle()
+})
+
+const shareDialog = document.querySelector('#share-dialog')
+document.querySelector('#share-cv').addEventListener('click', () => shareDialog.showModal())
+document.querySelector('#close-share').addEventListener('click', () => shareDialog.close())
+document.querySelector('#close-share-footer').addEventListener('click', () => shareDialog.close())
+shareDialog.addEventListener('click', (event) => {
+  if (event.target === shareDialog) shareDialog.close()
+})
 let printRevealedElements = []
 window.addEventListener('beforeprint', () => {
   printRevealedElements = [...document.querySelectorAll('[data-aos]:not(.aos-animate)')]

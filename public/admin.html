@@ -148,6 +148,8 @@
         requireRecord(value, 'Le CV')
         requireRecord(value.identity, 'L’en-tête')
         ;['name', 'target', 'tagline', 'location', 'mobility', 'email'].forEach((key) => requireString(value.identity, key, `En-tête · ${key}`))
+        if (value.publicUrl == null) value.publicUrl = ''
+        requireString(value, 'publicUrl', 'URL publique du CV')
         if (!Array.isArray(value.highlights) || value.highlights.length !== 3 || !value.highlights.every((item) => typeof item === 'string')) {
           throw new Error('L’en-tête doit contenir exactement trois badges textuels.')
         }
@@ -409,6 +411,8 @@
         field(identityFields, 'Phrase d’accroche', cvData.identity.tagline, (value) => { cvData.identity.tagline = value; changed() }, true, true)
         field(identityFields, 'Localisation', cvData.identity.location, (value) => { cvData.identity.location = value; changed() })
         field(identityFields, 'Mobilité', cvData.identity.mobility, (value) => { cvData.identity.mobility = value; changed() })
+        field(identityFields, 'URL publique du CV', cvData.publicUrl, (value) => { cvData.publicUrl = value; changed() }, false, true)
+        identityFields.append(node('p', 'field-hint wide', 'URL HTTPS où cette version sera hébergée ; elle sert à générer le QR code partageable.'))
         identitySection.append(identityFields)
         const highlightFields = node('div', 'field-grid')
         highlightFields.append(node('p', 'field-hint', 'Badges visibles sous le titre'))

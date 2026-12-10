@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @font-face {
 	font-family: "Inter Variable";
 	font-style: normal;
@@ -23,4 +25,216 @@
 	--color-primary: #0F172A;
 	--color-accent: #4F46E5;
 	--color-background: #F8FAFC;
+	--color-surface: #FFFFFF;
+}
+
+.dark {
+	color-scheme: dark;
+	--color-background: #0B1120;
+	--color-surface: #111827;
+}
+
+.dark body {
+	background-color: var(--color-background);
+	color: #F8FAFC;
+}
+
+.dark #app .bg-background {
+	background-color: var(--color-background);
+}
+
+.dark #app .bg-primary {
+	background-color: #0B1120;
+}
+
+.dark #app .bg-white {
+	background-color: var(--color-surface);
+}
+
+.dark #app .bg-slate-50 {
+	background-color: #0F172A;
+}
+
+.dark #app .bg-slate-100 {
+	background-color: #1E293B;
+}
+
+.dark #app .bg-accent\/10 {
+	background-color: #312E81;
+}
+
+.dark #app .bg-white\/95 {
+	background-color: rgb(17 24 39 / 95%);
+}
+
+.dark #app .text-primary,
+.dark #app .text-slate-900 {
+	color: #F8FAFC;
+}
+
+.dark #app .text-accent {
+	color: #A5B4FC;
+}
+
+.dark #app .text-slate-700,
+.dark #app .text-slate-600 {
+	color: #CBD5E1;
+}
+
+.dark #app .text-slate-500 {
+	color: #94A3B8;
+}
+
+.dark #app .text-indigo-100 {
+	color: #E0E7FF;
+}
+
+.dark #app .text-indigo-200 {
+	color: #C7D2FE;
+}
+
+.dark #app .border-slate-100,
+.dark #app .border-slate-200,
+.dark #app .divide-slate-200 {
+	border-color: #334155;
+}
+
+.dark #app .bg-primary .text-white {
+	color: #F8FAFC;
+}
+
+.dark #app dialog {
+	border-color: #334155;
+	background-color: #111827;
+	color: #F8FAFC;
+}
+
+.dark #app dialog .bg-slate-50 {
+	background-color: #1E293B;
+}
+
+@media print {
+	body,
+	#app,
+	#app main,
+	#app section,
+	#app footer,
+	#app .bg-background,
+	#app .bg-white,
+	#app .bg-primary {
+		background: #FFFFFF !important;
+	}
+
+	#app .bg-primary,
+	#app .bg-primary .text-white,
+	#app .bg-primary .text-indigo-100,
+	#app .bg-primary .text-indigo-200,
+	#app .text-primary {
+		color: #0F172A !important;
+	}
+
+	#app .text-accent {
+		color: #4F46E5 !important;
+	}
+
+	#app .text-slate-500 {
+		color: #64748B !important;
+	}
+
+	.dark body,
+	.dark #app,
+	.dark #app main,
+	.dark #app section,
+	.dark #app footer,
+	.dark #app .bg-primary,
+	.dark #app .bg-background,
+	.dark #app .bg-white {
+		background: #FFFFFF !important;
+		color: #0F172A !important;
+	}
+
+	.dark #app .bg-slate-50 {
+		background: #F8FAFC !important;
+	}
+
+	.dark #app .bg-slate-100 {
+		background: #F1F5F9 !important;
+	}
+
+	.dark #app .text-primary,
+	.dark #app .text-white,
+	.dark #app .text-indigo-100,
+	.dark #app .text-indigo-200 {
+		color: #0F172A !important;
+	}
+
+	.dark #app .text-accent {
+		color: #4F46E5 !important;
+	}
+
+	.dark #app .text-slate-500 {
+		color: #64748B !important;
+	}
+
+	.dark #app .text-slate-600 {
+		color: #475569 !important;
+	}
+
+	.dark #app .border-slate-100,
+	.dark #app .border-slate-200,
+	.dark #app .divide-slate-200 {
+		border-color: #E2E8F0 !important;
+	}
+}
+
+.dark {
+	color-scheme: dark;
+	--color-primary: #F8FAFC;
+	--color-accent: #818CF8;
+	--color-background: #0B1120;
+	--color-surface: #111827;
+	--color-white: #111827;
+	--color-slate-50: #111827;
+	--color-slate-100: #1E293B;
+	--color-slate-200: #334155;
+	--color-slate-300: #475569;
+	--color-slate-500: #94A3B8;
+	--color-slate-600: #CBD5E1;
+	--color-slate-700: #E2E8F0;
+	--color-slate-900: #F8FAFC;
+}
+
+.dark body {
+	background-color: var(--color-background);
+}
+
+.dark .bg-accent {
+	background-color: #4338CA;
+}
+
+@media print {
+	.dark {
+		color-scheme: light;
+		--color-primary: #0F172A;
+		--color-accent: #4F46E5;
+		--color-background: #FFFFFF;
+		--color-surface: #FFFFFF;
+		--color-white: #FFFFFF;
+		--color-slate-50: #F8FAFC;
+		--color-slate-100: #F1F5F9;
+		--color-slate-200: #E2E8F0;
+		--color-slate-300: #CBD5E1;
+		--color-slate-500: #64748B;
+		--color-slate-600: #475569;
+		--color-slate-700: #334155;
+		--color-slate-900: #0F172A;
+	}
+
+	body,
+	#app,
+	main,
+	footer {
+		background-color: #FFFFFF !important;
+		color: #0F172A !important;
+	}
 }
