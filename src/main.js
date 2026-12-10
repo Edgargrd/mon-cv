@@ -3,6 +3,20 @@ import AOS from 'aos'
 import 'aos/dist/aos.css'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import {
+  BriefcaseBusiness,
+  CarFront,
+  ChartNoAxesColumnIncreasing,
+  ExternalLink,
+  FolderKanban,
+  GraduationCap,
+  Heart,
+  Languages,
+  Mail,
+  MapPin,
+  Printer,
+  UserRound,
+} from 'lucide'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -15,7 +29,16 @@ const escapeHtml = (value = '') => String(value).replace(/[&<>"']/g, (character)
   '"': '&quot;',
   "'": '&#39;',
 })[character])
+const lucideIcon = (iconNode, className = 'size-5') => `<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="${className} shrink-0">${iconNode.map(([tag, attributes]) => `<${tag} ${Object.entries(attributes).map(([name, value]) => `${name}="${escapeHtml(value)}"`).join(' ')} />`).join('')}</svg>`
 const safeHref = (value) => /^(mailto:|#)/.test(value) ? escapeHtml(value) : '#'
+const safeExternalHref = (value) => {
+  try {
+    const url = new URL(value)
+    return url.protocol === 'https:' ? escapeHtml(url.href) : ''
+  } catch {
+    return ''
+  }
+}
 const safePhoto = (value) => typeof value === 'string' && /^data:image\/(?:webp|jpeg);base64,[A-Za-z0-9+/]+={0,2}$/.test(value)
 const profilePhoto = safePhoto(cv.identity.photo)
   ? `<figure data-gsap-intro class="relative order-1 mx-auto size-40 rounded-2xl border-2 border-accent bg-white/10 p-1 shadow-[0_0_36px_#4f46e566] sm:size-52 lg:order-2 lg:size-64 print:!opacity-100 print:!transform-none print:shadow-none"><img src="${escapeHtml(cv.identity.photo)}" alt="Portrait de ${escapeHtml(cv.identity.name)}" width="400" height="400" class="aspect-square size-full rounded-xl object-cover object-center ring-1 ring-white/50" /></figure>`
@@ -31,10 +54,10 @@ const heroDesktopAlignment = profilePhoto ? 'lg:justify-start' : 'lg:justify-cen
 const highlightBadges = cv.highlights.map((highlight) => `<li data-gsap-intro class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-2 text-xs font-semibold leading-4 text-white backdrop-blur print:!opacity-100 print:!transform-none print:border-slate-300 print:bg-slate-50 print:text-primary"><span aria-hidden="true" class="size-1.5 shrink-0 rounded-full bg-indigo-200 print:bg-accent"></span>${escapeHtml(highlight)}</li>`).join('')
 const icon = (path) => `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" class="size-4 shrink-0" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="${path}" /></svg>`
 const detailsList = (details) => `<ul class="mt-4 space-y-2.5 text-sm leading-6 text-slate-600">${details.map((detail) => `<li class="flex gap-3">${icon('M5 12h14m-6-6 6 6-6 6')}<span>${escapeHtml(detail)}</span></li>`).join('')}</ul>`
-const sectionHeading = (title, number, id) => `
+const sectionHeading = (title, number, id, sectionIcon) => `
   <div class="mb-8 flex items-end gap-4 border-b border-slate-200 pb-4">
     <span class="font-mono text-xs font-semibold tracking-widest text-accent">${number}</span>
-    <h2 id="${escapeHtml(id)}" class="text-2xl font-semibold tracking-tight text-primary sm:text-3xl">${escapeHtml(title)}</h2>
+    <h2 id="${escapeHtml(id)}" class="inline-flex items-center gap-3 text-2xl font-semibold tracking-tight text-primary sm:text-3xl">${lucideIcon(sectionIcon, 'size-5 text-accent')}${escapeHtml(title)}</h2>
   </div>`
 
 const projectCards = cv.projects.map((project, index) => `
@@ -98,6 +121,13 @@ const interestItems = cv.interests.map((interest) => `
   </li>`).join('')
 
 const navigation = cv.navigation.map((item) => `<a class="shrink-0 rounded px-2 py-2 text-xs font-medium text-slate-600 transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:px-2.5 sm:text-sm" href="${safeHref(`#${item.id}`)}">${escapeHtml(item.label)}</a>`).join('')
+const socialLinks = [
+  ['linkedin', 'LinkedIn'],
+  ['github', 'GitHub'],
+].map(([key, label]) => {
+  const href = safeExternalHref(cv.identity[key])
+  return href ? `<a href="${href}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm text-indigo-100 underline decoration-indigo-300 underline-offset-4 hover:text-white">${lucideIcon(ExternalLink, 'size-4 text-indigo-200')}<span>${label}</span></a>` : ''
+}).join('')
 
 document.title = `${cv.identity.name} — CV`
 document.querySelector('#app').innerHTML = `
@@ -105,7 +135,7 @@ document.querySelector('#app').innerHTML = `
     <div class="mx-auto flex max-w-6xl items-center gap-3 px-4 sm:px-6 lg:px-8">
       <a href="#accueil" class="shrink-0 py-3 text-sm font-bold tracking-tight text-primary focus-visible:outline-2 focus-visible:outline-accent" aria-label="${escapeHtml(cv.identity.name)}, accueil">${escapeHtml(initials)}<span class="text-accent">.</span></a>
       <div class="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto py-1 [scrollbar-width:none]">${navigation}</div>
-      <button id="print-cv" type="button" class="inline-flex shrink-0 items-center gap-2 rounded bg-primary px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:px-4 sm:text-sm" aria-label="Imprimer ou enregistrer le CV en PDF">${icon('M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2 2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v8H6z')}<span class="hidden sm:inline">Imprimer / PDF</span><span class="sm:hidden">PDF</span></button>
+      <button id="print-cv" type="button" class="inline-flex shrink-0 items-center gap-2 rounded bg-primary px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:px-4 sm:text-sm" aria-label="Imprimer ou enregistrer le CV en PDF">${lucideIcon(Printer, 'size-4 text-indigo-200')}<span class="hidden sm:inline">Imprimer / PDF</span><span class="sm:hidden">PDF</span></button>
     </div>
   </nav>
 
@@ -119,7 +149,7 @@ document.querySelector('#app').innerHTML = `
           <p data-gsap-intro class="${heroParagraphAlignment} mt-5 max-w-2xl text-sm leading-6 text-indigo-100 sm:text-base print:!opacity-100 print:!transform-none print:text-slate-700">${escapeHtml(cv.identity.tagline)}</p>
           <ul class="mt-7 flex flex-wrap justify-center gap-2.5 ${heroDesktopAlignment}">${highlightBadges}</ul>
           <div data-gsap-intro class="mt-7 flex flex-wrap items-center justify-center gap-3 ${heroDesktopAlignment} print:hidden">
-          <a href="mailto:${encodeURIComponent(cv.identity.email)}" class="inline-flex items-center gap-2 rounded bg-accent px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">${icon('M4 6h16v12H4zM4 7l8 6 8-6')}Écrire un e-mail</a>
+          <a href="mailto:${encodeURIComponent(cv.identity.email)}" class="inline-flex items-center gap-2 rounded bg-accent px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">${lucideIcon(Mail, 'size-4 text-white')}Écrire un e-mail</a>
           <a href="#projets" class="inline-flex items-center gap-2 rounded border border-indigo-200/50 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Voir les projets ${icon('M5 12h14m-6-6 6 6-6 6')}</a>
           </div>
         </div>
@@ -130,14 +160,14 @@ document.querySelector('#app').innerHTML = `
 
     <section id="profil" class="scroll-mt-24 border-b border-slate-100" aria-labelledby="profile-title">
       <div class="mx-auto grid max-w-6xl gap-6 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[180px_1fr] lg:gap-14 lg:px-10" data-aos="fade-up">
-        <h2 id="profile-title" class="text-xs font-bold uppercase tracking-widest text-accent">${escapeHtml(cv.sections.profile)}</h2>
+        <h2 id="profile-title" class="inline-flex items-center gap-3 text-xs font-bold uppercase tracking-widest text-accent">${lucideIcon(UserRound, 'size-5 text-accent')}${escapeHtml(cv.sections.profile)}</h2>
         <p class="max-w-4xl text-lg leading-8 text-slate-700">${escapeHtml(cv.profile)}</p>
       </div>
     </section>
 
     <section id="projets" class="scroll-mt-24 bg-background" aria-labelledby="projects-title">
       <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20 lg:px-10">
-        ${sectionHeading(cv.sections.projects, '01', 'projects-title')}
+        ${sectionHeading(cv.sections.projects, '01', 'projects-title', FolderKanban)}
         <div class="relative max-w-4xl pl-8" data-gsap-timeline="projects">
           <span aria-hidden="true" class="absolute bottom-2 left-2 top-2 w-px origin-top scale-y-100 bg-accent/60 print:!transform-none" data-timeline-line></span>
           <div class="space-y-5">${projectCards}</div>
@@ -147,7 +177,7 @@ document.querySelector('#app').innerHTML = `
 
     <section id="experiences" class="scroll-mt-24" aria-labelledby="experience-title">
       <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20 lg:px-10">
-        ${sectionHeading(cv.sections.experience, '02', 'experience-title')}
+        ${sectionHeading(cv.sections.experience, '02', 'experience-title', BriefcaseBusiness)}
         <div class="relative max-w-4xl pl-8" data-gsap-timeline="experience">
           <span aria-hidden="true" class="absolute bottom-2 left-2 top-2 w-px origin-top scale-y-100 bg-accent/60 print:!transform-none" data-timeline-line></span>
           <div>${experienceItems}</div>
@@ -157,14 +187,14 @@ document.querySelector('#app').innerHTML = `
 
     <section id="formation" class="scroll-mt-24 bg-background" aria-labelledby="education-title">
       <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20 lg:px-10">
-        ${sectionHeading(cv.sections.education, '03', 'education-title')}
+        ${sectionHeading(cv.sections.education, '03', 'education-title', GraduationCap)}
         <div class="max-w-4xl divide-y divide-slate-200 rounded-lg border border-slate-200 bg-white p-5 sm:p-7">${educationItems}</div>
       </div>
     </section>
 
     <section id="competences" class="scroll-mt-24" aria-labelledby="skills-title">
       <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20 lg:px-10">
-        ${sectionHeading(cv.sections.skills, '04', 'skills-title')}
+        ${sectionHeading(cv.sections.skills, '04', 'skills-title', ChartNoAxesColumnIncreasing)}
         <div class="grid gap-4 lg:grid-cols-3">${skillCards}</div>
       </div>
     </section>
@@ -172,11 +202,11 @@ document.querySelector('#app').innerHTML = `
     <section id="complements" class="scroll-mt-24 bg-background" aria-label="${escapeHtml(cv.sections.languages)} & ${escapeHtml(cv.sections.interests)}">
       <div class="mx-auto grid max-w-6xl gap-12 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-2 lg:gap-20 lg:px-10">
         <div data-aos="fade-up">
-          <h2 class="mb-5 text-2xl font-semibold tracking-tight text-primary">${escapeHtml(cv.sections.languages)}</h2>
+          <h2 class="mb-5 inline-flex items-center gap-3 text-2xl font-semibold tracking-tight text-primary">${lucideIcon(Languages, 'size-5 text-accent')}${escapeHtml(cv.sections.languages)}</h2>
           <ul class="max-w-xl border-t border-slate-200">${languageItems}</ul>
         </div>
         <div data-aos="fade-up" data-aos-delay="100">
-          <h2 class="mb-5 text-2xl font-semibold tracking-tight text-primary">${escapeHtml(cv.sections.interests)}</h2>
+          <h2 class="mb-5 inline-flex items-center gap-3 text-2xl font-semibold tracking-tight text-primary">${lucideIcon(Heart, 'size-5 text-accent')}${escapeHtml(cv.sections.interests)}</h2>
           <ul class="space-y-5">${interestItems}</ul>
         </div>
       </div>
@@ -185,11 +215,17 @@ document.querySelector('#app').innerHTML = `
     <section id="contact" class="scroll-mt-24 bg-primary text-white" aria-labelledby="contact-title">
       <div class="mx-auto flex max-w-6xl flex-col gap-7 px-5 py-14 sm:px-8 sm:py-16 md:flex-row md:items-center md:justify-between lg:px-10" data-aos="fade-up">
         <div>
-          <p class="mb-2 text-xs font-semibold uppercase tracking-widest text-indigo-200">${escapeHtml(cv.identity.location)} · ${escapeHtml(cv.identity.mobility)}</p>
-          <h2 id="contact-title" class="text-3xl font-semibold tracking-tight sm:text-4xl">${escapeHtml(cv.sections.contact)}</h2>
-          <a href="mailto:${encodeURIComponent(cv.identity.email)}" class="mt-3 inline-block text-lg text-indigo-100 underline decoration-indigo-300 underline-offset-4 hover:text-white">${escapeHtml(cv.identity.email)}</a>
+          <div class="mb-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-semibold uppercase tracking-wide text-indigo-100">
+            <span class="inline-flex items-center gap-2">${lucideIcon(MapPin, 'size-4 text-indigo-200')}${escapeHtml(cv.identity.location)}</span>
+            <span class="inline-flex items-center gap-2">${lucideIcon(CarFront, 'size-4 text-indigo-200')}${escapeHtml(cv.identity.mobility)}</span>
+          </div>
+          <h2 id="contact-title" class="mb-3 inline-flex items-center gap-3 text-3xl font-semibold tracking-tight sm:text-4xl">${lucideIcon(Mail, 'size-6 text-indigo-200')}${escapeHtml(cv.sections.contact)}</h2>
+          <div class="flex flex-wrap items-center gap-x-5 gap-y-3">
+            <a href="mailto:${encodeURIComponent(cv.identity.email)}" class="inline-flex items-center gap-2 text-lg text-indigo-100 underline decoration-indigo-300 underline-offset-4 hover:text-white">${lucideIcon(Mail, 'size-4 text-indigo-200')}${escapeHtml(cv.identity.email)}</a>
+            ${socialLinks}
+          </div>
         </div>
-        <a href="mailto:${encodeURIComponent(cv.identity.email)}" class="inline-flex w-fit items-center gap-2 rounded bg-accent px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white print:hidden">${icon('M4 6h16v12H4zM4 7l8 6 8-6')}Contacter ${escapeHtml(cv.identity.name)}</a>
+        <a href="mailto:${encodeURIComponent(cv.identity.email)}" class="inline-flex w-fit items-center gap-2 rounded bg-accent px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white print:hidden">${lucideIcon(Mail, 'size-4 text-white')}Contacter ${escapeHtml(cv.identity.name)}</a>
       </div>
     </section>
   </main>
