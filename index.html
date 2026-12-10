@@ -1,149 +1,217 @@
 <!doctype html>
-<html lang="fr">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#102b2a" />
-    <meta name="description" content="CV en ligne : parcours, projets, compétences et contact." />
+<html lang="fr"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0F172A">
+    <meta name="description" content="CV en ligne : parcours, projets, compétences et contact.">
     <title>CV en ligne</title>
   </head>
   <body>
     <div id="app"></div>
-    <script type="application/json" id="cv-data">
-      {
-        "identity": {
-          "name": "Edgar Giraud",
-          "target": "Étudiant en Master 1 Stratégie & Management International — Recherche de stage de 6 mois dès mars 2027",
-          "tagline": "Stratégie • Gestion de Projet • Business Development • Innovation & IA Générative",
-          "location": "Île-de-France",
-          "mobility": "Mobilité (Permis B)",
-          "email": "giraudedgar@gmail.com"
-        },
-        "navigation": [
-          { "id": "profil", "label": "Profil" },
-          { "id": "projets", "label": "Projets" },
-          { "id": "experiences", "label": "Expériences" },
-          { "id": "formation", "label": "Formation" },
-          { "id": "competences", "label": "Compétences" },
-          { "id": "complements", "label": "Langues & intérêts" },
-          { "id": "contact", "label": "Contact" }
-        ],
-        "sections": {
-          "profile": "Profil",
-          "projects": "Projets",
-          "experience": "Expériences professionnelles",
-          "education": "Formation",
-          "skills": "Compétences",
-          "languages": "Langues",
-          "interests": "Centres d'intérêt",
-          "contact": "Contact"
-        },
-        "profile": "Étudiant en Master 1 Stratégie et Management International à l'Université Paris-Saclay, je recherche un stage de 6 mois à partir de mars 2027 au sein d'un environnement dynamique et stimulant. Porteur d'un projet entrepreneurial autour de l'IA générative, j'ai développé une forte autonomie sur des enjeux transverses : études de marché, conception itérative de solutions IA, développement commercial, suivi de KPIs, formalisation de processus et création de supports visuels. Je souhaite mettre ma rigueur analytique, ma polyvalence et ma capacité à vulgariser des sujets techniques auprès des équipes métiers au service de vos projets stratégiques et opérationnels.",
-        "projects": [
-          {
-            "year": "2026",
-            "title": "Projet Entrepreneurial « Thesisfic »",
-            "focus": "Produit IA, Business & Création",
-            "organization": "Master 1 Université Paris-Saclay, en lien avec l'incubateur CentraleSupélec",
-            "details": [
-              "Enquête terrain : 16 entretiens décideurs/utilisateurs et 52 questionnaires ; veille concurrentielle, cadrage de la proposition de valeur et modélisation financière.",
-              "Conception, tests et itérations rapides de 3 versions MVP d'une solution SaaS intégrant l'IA générative via API LLM (modèles Mistral).",
-              "Prospection et suivi CRM de 99 contacts, démos en direct, guides utilisateurs et lancement de 4 pilotes / POC en cours pour 2027.",
-              "Création des supports de pitch sur Canva et montage vidéo sur CapCut."
-            ]
-          },
-          {
-            "year": "2026",
-            "title": "Learning Expedition & Diagnostic Organisationnel",
-            "focus": "Conseil Régional d'Île-de-France (CRIDF)",
-            "organization": "Master 1 Université Paris-Saclay",
-            "details": [
-              "Entretiens semi-directifs au sein d'une organisation de 10 000 agents pour analyser les pratiques collaboratives et les enjeux métiers.",
-              "Identification d'axes d'amélioration continue, création de supports de synthèse visuels et présentation orale des recommandations devant la direction."
-            ]
-          }
-        ],
-        "experience": [
-          {
-            "role": "Gestionnaire Administratif & Opérationnel",
-            "organization": "SGAMI Sud-Est (Ministère de l'Intérieur)",
-            "location": "Lyon",
-            "dates": "Janvier 2025 – Juin 2025",
-            "details": [
-              "Gestion simultanée de dossiers opérationnels et consolidation de tableaux de bord Excel.",
-              "Formalisation et mise à jour des procédures internes, rédaction de comptes rendus et coordination inter-services."
-            ]
-          },
-          {
-            "role": "Missions Étudiantes & Opérationnelles",
-            "organization": "CRIT Intérim & Aux Petites Serviettes",
-            "location": "",
-            "dates": "2021 – 2025",
-            "details": [
-              "Exécution fiable sous forte cadence, autonomie immédiate, travail d'équipe et sens du contact client en environnement exigeant."
-            ]
-          },
-          {
-            "role": "Stages de Découverte Professionnelle",
-            "organization": "Terre et Lac / Zeus Sécurité",
-            "location": "",
-            "dates": "2020 – 2021",
-            "details": [
-              "Immersion en entreprise et découverte du développement commercial, du suivi de projets et des outils métiers.",
-              "Participation à la préparation d'offres et de présentations clients."
-            ]
-          }
-        ],
-        "education": [
-          {
-            "degree": "Master 1 Stratégie et Management International",
-            "school": "Université Paris-Saclay",
-            "dates": "2026 – 2027",
-            "details": "Stratégie d'entreprise, diagnostic stratégique, croissance internationale, développement commercial, gestion de projet, transformation digitale, conduite du changement, gouvernance et analyse de données."
-          },
-          {
-            "degree": "Licence Gestion et Management",
-            "school": "IAE Lyon, Université Jean Moulin Lyon 3",
-            "dates": "2023 – 2026",
-            "distinction": "Mention Bien",
-            "details": "Incluant 1 an d'échange Erasmus à la Faculty of Management, University of Łódź (Pologne), cursus 100 % en anglais : marketing, gestion, analyse économique et statistique sous R et Excel."
-          },
-          {
-            "degree": "Baccalauréat Général",
-            "school": "Lycée Charles de Foucauld",
-            "dates": "2023",
-            "distinction": "Mention Bien",
-            "details": "Spécialités Mathématiques et SES."
-          }
-        ],
-        "skills": [
-          {
-            "category": "Stratégie, Gestion de Projet & Business",
-            "level": "Mise en pratique",
-            "items": ["Études de marché", "Benchmarks", "Veille concurrentielle", "Suivi de KPIs", "Coordination multi-dossiers", "Appels d'offres", "Go-to-market", "Prospection", "Démos produit", "CRM"]
-          },
-          {
-            "category": "IA Générative & Data",
-            "level": "Pratique appliquée",
-            "items": ["LLM (ChatGPT, Claude, Mistral)", "Intégration d'API LLM", "Notions NLP / RAG", "Prototypage rapide", "Tests et automations IA", "Analyse statistique sous R", "Excel avancé"]
-          },
-          {
-            "category": "Création, Documentation & Conduite du Changement",
-            "level": "Autonomie opérationnelle",
-            "items": ["Entretiens métiers", "Vulgarisation technique", "Guides utilisateurs et procédures", "Synthèse exécutive", "PowerPoint", "Canva", "CapCut"]
-          }
-        ],
-        "languages": [
-          { "name": "Français", "level": "Langue maternelle" },
-          { "name": "Anglais", "level": "C1", "detail": "TOEIC 950/990, 1 an d'études en anglais" },
-          { "name": "Allemand", "level": "B1 — Intermédiaire" }
-        ],
-        "interests": [
-          { "title": "Basketball en compétition", "detail": "10 ans" },
-          { "title": "IA & Ouverture internationale", "detail": "Veille et test d'outils IA générative, année en Pologne, séjours en Europe et au Maroc" }
-        ]
-      }
-    </script>
+    <script type="application/json" id="cv-data">{
+  "identity": {
+    "name": "Edgar Giraud",
+    "target": "Étudiant en Master 1 Stratégie \u0026 Management International — Recherche de stage de 6 mois dès mars 2027",
+    "tagline": "Stratégie • Gestion de Projet • Business Development • Innovation \u0026 IA Générative",
+    "location": "Île-de-France",
+    "mobility": "Mobilité (Permis B)",
+    "email": "giraudedgar@gmail.com",
+    "photo": "data:image/webp;base64,UklGRjIoAABXRUJQVlA4WAoAAAAgAAAAjwEAjwEASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggRCYAABC9AJ0BKpABkAE+bTSWSKQioqYi0/p4wA2JZ27xgD3FZiG3oMsORYBQUfMjw99AIp9qm0/v7/Bo0fDfkL8Fb8Z5nPWN/3fKj+0f772EfLU///uj/d/2Wv3RIUc9s+AQ+ogytvqBszyo0+G1e+0+bK7TUx277aYpxtXvsMtEg2RogN+PA6nAxMQd1r+3jdKrh0m1/+asIcW19KLlezDafMG1qb32nupTyuFXotczZnhnMx21oDysb4UeRVIFiXotXmFhDkixk+nP9KHY35Kis/HVQG41T4gvF3xZAS720wdPoGNEInLcB53gjH8SAwyF6scbpND6SIznYkyBnPBstj9vATtRGH4XmWBxzWnVquj8xdz2GaPs5peu622snCxNxafP3w2lODrU+UFNS0pYFheH6TL+nfXL2yk5gk7W/9yf3K2cv7oenihqZ/Z1v9hwmcaKNEflpF+TlUC4OssRPK3xpNXNz5g3EPVUvT3h+hy7idL44x4S7Af2GGEj+F3yoLAWKVYDa8dODUeMAdO44HNiBHokku3YbV+nfZN1nbgcmTLEKUo/JNBJBkC8K10SOVsJ78FUGbIVpZcSQYN8y18MYKh6SJh/aZz43RZ6v7xxn1GVKJw0M7B/bK1rpZffyWACBUWsXiz/I220XwYc2vYXyJgXbKbNqFKr9elcXdLXoquS91MA9PdoTDDzY0BNR6r25xF8HHkYcj0cR8drVxgthitWN+QroPT15GttkkFQExDguj9jjwbUGevqNtixO7ncuGD4biHqqYXRDOqARRCpNrGPmh+Rc3Ps3FFc9fA9TuHUE9CSGM3vHYT6zdX5riQXxsohw4l5RE3B2lHHXCeiOEY76aXvzar32sNjUlG+tqdp0kn/pzSbRBuw0qH+ODCFJynseG3FxAn9GT93tm5bKpZctOgb0rLE4Rrt4GVwsQ4sg7c0Vrm9EF3KhtntNSU/S6pg3EPVU3JQmlkF5Hw7lob/crtQi2pfc1qbesQFTAlWDmhyBGZ8fMLXt26wH53WeEzhsU7W9oFSNXP3hobIicIJ6mft9gdzqVfZbJemms5T+F4D1O63sUg314bPIO3XqsOuvtMN0t6lp1KShrcB/QsbEguE6Nq+CtPY2EL4rR7aGWfIQtbQRgt+1+dQCx0B8clOqas2AHzF7Sgo3AKZQ2UpqsizDL0IA9I6LHMzSNFnqsHgtp4rdYyHQsliPcNwz8KKTXD2GJhxFredqepXFLty5KHSTZmJOGaZoAsCNlKiliVUpHxzHOVG3Gn+Hsphtam99qyFzQuzeMVKSwaE21t9fj9zofDIUUQRXE1R1TizXyCOB69j3IB8KWTsDy1g75e175S9KD2xCdNOfqiHnpg2tTe+0xKtXUdSw+7l1ML2qE9tpe+SSnaJtPTPLALO3VSpLBgWfCPpDLOeMONTMNq+CtPY2NzhDrQSdetbUW94Ko5B4Kr2ePaI8IsMpy6q/40gFgLjtDBeq2/ydGvDavgrT2NSVZKz/UYFW1dwOh4pvXoWURW30y23UzHmEQuNct4owxJtc39MAocA0p30gYZduEOtddGmD07V721wWMExWUu7PzcW8XLyoPrAzdv4b9xN8P9tdCjs+C17PzrufJglzUy44Z6Negn8KyJ2aNp+jxsUUfmer+8SOk//+m2LTf3ITHyuZS9Q0U5ZqLkhXY8sAsLkGHJteQl8lMwV6mgFfJm6uBONcG4xL7G8VyDllwSWeQpUe+0+YM6qmJATt///W3YlXG4N6FddoFGaP5VX58fAShnyOXhgaIPTol18GOc4ateoMmG6t5KBdb6YzwGSpq+5BSk9eAnexMdX7LP/9F4/1ZpjUSCKneQ8QkwePh3zYy2ysLZD+S+4gfAWJ3wszpd8CsEtTC1Xliu29NndsD8WeZk7KnWsojyDaD+fHw3s6aOXVec/GbKbuPx1/GsmSU8veDu9+bMClL1TJKxCmxaSNAydh5f7Dc3Ttk/XzZ5mDlm00TgwH2jdRWpQPN628V+lbSA1CX/I3SJUmAD+/xTk1IREYqpnX28VU2HmeuBS6wY3P/KfjFoAlnCJCBfdgSUSAA1Gj0SwAEa5QAGWanz7zZe4T3EOTRz1Crtel6l/drL1jwzYuBoGPEkkBJGDMNgtB0+pj4V7cI5DhMYwEeZ5em5rB7U1RL8m+2SqZB0wI5ogkBVShFhlA0lb14KhwzA5rjGbF7XMEj05hxO1aiaEVYsMJhTjG6zxzrlUt5ZmQUpMvd/NT3ANFDcekfLkny8iYhWjAUNfcKpqeNHrxqYbvsNVPPPwqfZ1BocxdFyNNxSigKWgT/8/g9nBRhEEct3LF5I6J+OEmEw4qC8LA109mL+q5g0BRRImUfyP4X5lyXt/ses2Z4kGW5unEvCY4FRZrmZGhfNuytMliLdWBLpESmSy+lXjCgPXBzDwFIy/FDG/XvI4QhV1b+u6Wk0j0UkYDE1bBInJkAsBJ5MBmu4sUMlZ/3ogsZnzMUf2awRJHlzSZAdU0DBdMAa97Cp8gAbCMAEX/TvwIwl+FD5W1gPgZTTu7/WmdL0jQqB8cuGhQ0nqiw5nZnPZ6BFx2jZo4eucnA/pRzt6JKxcOKql6Go33UzuW/4Lb+dzBRcyO8HcPJmr/b4grUFwsfJZ3RYoc5NqRrJI/ArvvQuqVQEblrVilt/hePRnhQudsajbcul3S8Yz5yz0UVrpVhv5Kz5iSixoWVFCbB9KOKyKKRJ1T8PGhagRfXFGaDyYUAa1ihX+VAxqgrcU4EJtjSRj4eddaTka4vG1mNk2dSbLgtRboMm25bEPo42dSeibKMKMtVX7SbqQc7FILrrMXxgYuN4IB2AeZhIKQZUef+rWcMHQiZkIBvYXsZCtbNh9ZR4lpKRGvzNFO58IGggJyWBG8EfT8gyRZSB2fl+eIzJdBXEtFuXoPI+Gv5lLMfuuMxHhH1u0rwW/baDf//VnkSYgB/4xkc0z781CbtIyAYsOhu0T0B6UkAf+aHnlJbNKF600PXpqPuN/5J8L+nX0+4aG/KI7+R6BkeNfHYT54cxKR1t7q5TxDkia3dsYygv9KXBBZwTPf5dxarUGHyg0hqpHw8How0gon2eJ9YnG7lwbkrcSaMvGbk2iJRoD3RJnjIiBL+fqD0QPY4HbrmgPTQ97RmpAlpkDFq/JmAlLcMGr1kJokWGLYzHFiWlSlegDnYme1yDVGMSiIpPya9epa56pJ0qAHbgir9bBcxjjlAxXQGCiZt++AXURj6NjjeOeJVQK8lsz6fke+xeYDuJtsviVB8WUwTrPc8jWg4f1v4o66OZ2bplEtQVYysF11gP63aI6nPmd02wBWVHxH/cn/apygjJkO+wzDEtbjdo0bDQgAi8CRdgN+AJWE4AUwu8gUxroAOUQIESKkst0HMnkxyATILG3/ivUbuEm7Jsob7gjqb1rQ0h71jqgl11ltoH2qL+XM+wsS4fNo2UmmywHYQqs0QF62TmerUojwdMIKsRyDy+7nodVFgd61gfJiYDNDHw9H16fSZpekU6COBgSHk9FVZrf716VLJcU2axbCb7y/e6PfL3QroR1K2lDcwYDsGjHhzuX6F/8qc5B5SO/W3gZOhHsjkfghWYmAsNkql6v8JlRNqYlmL3cmAXvc5JbBX3Te9nz1JxXUR0A7dK0iN449Za4XCgevs/Q9YsWMTxkDe1mlXFynXsO3fpN/SLKreCMyC68DN/bNos/uRcfuPlbRwKITv0dSKiSKcP196pns+6VSwxGHHKs8Yz4FpLi3djpn7FoHmXrsM+WI4KTNPO6DW/eP5bkKFsux7se7XcZ58cydC4o4KdAlFwgGPY41NUSpmtGZnlelrqfzNLiVBaoiMnw99SlfwwZSEu4s9FDGakbPWnae0A3/WuLYfsdCweRIXsPcIlW9lWc4YQY8ZALSupG1YmxWqdqc7KYgm2Hm3u5+sqpGjTD2kMHlcdRn2nFf/15yuFba4cbmC+gROqwAx3pnwRO9cGSshfLaWsb9+ori/pDV3M/6mpEnQJMfBhcfkP2xdph82r4ieY+Ve/NSg6FLW9UViMHmaySaD5JGw0V98M/hEtkVAzhyiaoRea0AG9oAOCPTWPgl7dMEiuj/J3AqnwkinMh2Y5BJK4uhdLTghHL9McpsQ3hJ7Lg3D1lsKl8TZJTV1O1R/CkLEM/THd+CcF6gEqIAdQ5/8mSi1HmBcQttUBq8KKcRMJahL5B9T8mvLF8qjvYqfHyETRCPQUAj5Vz28Hg5gXpkr66zMBft5gZO075IDJforMfIRvGTGiC6rXtVgIvUvZ1FYWEEtg1WOVnOnB46b16Rks2V+0JHwYq8vZSBe4YOP8ubSqndDka9n3rzMzdSDt9y2/2fYRw+5Yn+eywmFL3pryzI+AqahUaNoQbQQKtKZVQ+2w8gTQzyhSVmK+pdBKXJModkqc+AQOv4tqItkQLe5oQxUwpVD4Sa564RSznFXqYK8s/qud9pMI+9Oh1fh1cYL+AD6LlYxlHssJdEjJzlzmf0rZNC2Vwid9sasKdPEmmADIYBc+NaaJ0634laEn5y5kweHSw+GBTo7saz2j+ukeNlij0+LSffUFc5vEtdrkNegGRI1hkzRdOtCgdH2R+xmQOVBdFLCyZ9N8PLMO0w1iiavJ94CRJoZjSLFfxXig87httBWDSA+797Shg5p1JGhhm6Qig39b3TU5RLsJxCOlni4SIg3+5vv+RlbzJ9V/KxKGX3hIQqQWSNsnx86uJFMdbT3o9AoNQWudwcEXKmKrdtzCF6AYE5ujGg2piv+A/+Lci8y3jt6pWv4pWIHVmJjvM0CG9a2rzw6BqvOlzXEMJNS76IVrk7b+dvtI1Sy2IyxpFIoZW6t579vBnvzRqu16khg4DakN2ygepYeavmtEmXrFTCBzySEt7d1mpPPmaJHS4XAJeizxUjJ1JUud1pe8Z9XOItTsr0JBKRfyB62xhRjgNAG9+KNbCPwsdRaS0QknY05QaZ/B5VOq9hR7T7NGSthvrnSsPbXy5h6tqGsLPIsmkIs3fN4GZgmg5sXIivcaQheibM036HbSJVgyvgNG4JamuhveWzbryZH9GYMGooMSYrv2IL1XIpCl+vLUW2x8zj5z7jLyYNZ6eZC7Gwsad58clWLuVaBxETCZ3dAYnML+VggQsQl2YYZjSl4TsHwMnvDraH/a8b8K+vOkJODjurU3ZhNKkAKC6f3oMos0tbk38+9K7J3crs4t8gRaVEXTHz7+i908Vwln7DHWUCIsf5blGXtt1L0TmIRui2ETHwzzye4x09NAW3x4lKHMJewKRyyw1X4+SYkRE/vZsmZF6svjW0APFFlZC0ivFiL7z5ia1BuXRwqk3eTX4Qfs9a/c5svJq7VbpLjvz20gTWZsddCd1vOS2au6UBeDZQE6oU5A1INRNd6bxnFYNX5I5A/0r6Q4gPjTXznIll6Ta2mToR5T9TX4aev7Z/abbDINY+eDSQrsTw9CGF1SYZw/3gae67TSC54xK4Xq5fBuwabrjy0MqbraNv+YMHRi0E97nw9eWLzdRX4l8/WasQQh/D5JmSexJBXnI082OMqiPjfWYzqma6cz4DyWYyHGfHQTVfCKn/uzmwb0rU0D1fXX4odP9gJpxVH011g6IlvKr94rBVyhLy4Bhz0hHpX9mEVGYETygyAztHBexLTmtWeVmmKtGUSRz//tQ9sAjjOhFGD7oq92eGTN5Y8rudbGy3+1LKL5ydcmPS4cQ7F+S4yzjuqQVX5PdVHvAzGhUjanc/kVFZu8w6ASOMUjjK1reKmdl8gp3UcdEBZtdfrMs7uYXKE5SoLg4a+gBic8ou93/ckhKxpqnmSuFBHhTOcryeRCcOY7PjC6bX1yp8AyPUvT5xXMuJdli3rjvpwef4OpDWgxLg4Cvo65RUci0rEQQulBVca79L93lXDiyI3ccroai4zs7zotwYWnmN4982KCrWh7nJ0z0ktCzYKMX7qDiMzliboFQy3R/AenMCM95Hdv/chN0PscZHkRxRV++DvrjDVt8WWNF7ao9OQXpht4oR9HXjDhHsYoZdh3JzIDUCE3cgsR9S2qo1LzoYsT+Ti6jSCqPbwW+2yfDK9pvmy959ggShAtZ9+HDk/JmU6py9d4np+2Hdx0WAY4JiswBdvsDGXsxyIE2712eqz53T6GA1iRwuAx7YACAVqg/DrUild2Cc3fdTJNDa3S0iJrhR82jnEmH/2/kZCEC48mjvpP/FYxx/FpCfBQY58BafvGpfbnG3SfpGNGXetS/sVMB7Ympcsi62tBBsyB2a2ujk/mwX0NJ8MZeYx8UlZyQIIIfyVPJbG2AIWKVFHynP7F1m1BW4z/phcCBalQ5owhGJmjgMtm7ZK3L9uwTyhrDAkhnCSSv9lRRAJetARc27uKEjyyUVqj3kROFsQu403UbB/TdSX5eQZxBCnofSZ06bodm27Z373PaXJk4W3CcpTxUZdrnQc3TalmXrv+azhgIkXzh4jFL++RMXQH8xYJURnEy3BfRARYLavbX6vd01GJ2CW+CTsRyGp/rzQf8WquE8mz9cF70YPvuCbmgZbSs5rJ5WNeSXjnG1K03E+J6pWeE0tIVac/B/0w+bqPPsRDkonCjLA5a7ZWlAuDpo9kKFGobTA0kVV9NlHwB0cYcTV1ruJVba0KD40bxQOnQxVFZJT+nvgGriAKkwroc3/oPjAce08Dhumg2ys08OCVRWVYHlWeKb/o+tq9Ax5KLFtQb1Eij0wuAxyonvnzl2YvTHO7K83G0nrliKJhRDNZwyY+H0WLOXa7Obx+azVd+u2VlYA0J0r9UhybeJXyk1l9uYsI+8d82DFXcHdNGbNbWj2BUVu+EaM8FAqPl/GwlAQjjbP3e48Q2v6eQTnBdur+Dj3aNyYy6qAkqW2hTAnOCfCO27rD1/ifJp4SNo2PCw/Pif9GRC5hBSdWvA5OSkD/xShHHyOAGqGCWdLOiA+1XSP00qYgy/D+JyggaCLC/bqUIVoAHbfWPFncmf52BgsTL46sdj3D2ZeC3Pwds+ShtZzE6RV6lJO5363UtWhlEftd5VHqS4rLe4m/w7tVdmy5grI4y2FZI5N7JPFDDCr8ShNV9SwIxibqSDhkCbBHdnKdvZNmFt1/atT1GkmycgKeEmrbrgJ/VD/x/0HgHygQ0aw1hJkKI1VMrXa69nqSKtgLPU+dco2ccHAdaidtBETA72skMmWInBR5f4xgGQnAt9xUbtzgvRmfTd5eavl9l/aq5DnEU2RHn/vXlVF8AyOAXNdEgH7q/xEGPnceaiELIEbJEPsxBwJsxuo73XVfMeCNLNpu+kBzLjsCHugIqu9nWn4eg2i4HYOe16diBKXHizZhLBvz56n4zt+7lLB8/kEJXZlsf/oi+DgYHwn1E1D3leQgbsZfKgOiJjRsxFN5F3o1UfQVEq0Bgv2gaVuqCD5LeWKNHlSRSS3Kt4DmFQh+GOrJr2O75DFeLvkW4ucxnT35XTha37V2YdlNw/thOvfsF2d+F3I91069cSiJLq4GL/wYwCsJRUFoQLm6Pv2CssuWv9u6DNVpdBnGd7GeVRWDILowm9FQ/MvkK1qGdf2NgzuEnXOAdYS/VCA6pz8QnT7dddBd+3uAcJUYY/NGr7l+9Ay8/Q/JkISn3/KSuFiKshnnA4teycFJZQO+idAXTK62Vs/2z6PPnWwJbQHOTRv7TAWGfxOQSDf1+wCMbiayNOip1K2nW+4Rb9GZACximdrqErnBWmaZrbKUTxwy09HyM1qrRPPm2A+rY0AmhSWnWHy2uAlK/5WwfrNMuD3ey63omlLgkBh4pV/jwHoQwkuyjnFP133+TAY/C86h7HSg8taR4BgXE0Qx1nzBPW9a2tG4+StKNaebc/HGz23+ce7k4ZszK8HVkWO5iHHRpcHIY5HiiT8FHiNLMMlfZWbGYdJBh1zLQQ39v0M4QrtdGben2CDsD0agJ/gNk7wKCqWurLFjsdfvNreleGSXCoOY55RFR09nmOJLiuyj2ORkM4CquccD5xJv58KmjPTjJ29YZfoqpf34fDk3/Ja5Rqf6JqTfx/soQI4/KUUlsyfSIn5FmicGzu9VrOU2rSBgwAo+LNpTFgT8MZ2JeSjjWZv2oY20Pypgor5DWqb5fDRNfYSw5NYQHrZNaOFum6Q3u94vibJnXosDUiDtCoikoTM8S5P/ePKpaFgo1Dykm/dm3UYxaXGpVYJyU4AWt7Bx+JL2Bv+PKvFzwpDC/KW8ZPneukY374iklB/YD9LMFctZelIcVm6YV+HwCJyh796MX5nSYlFyEEhDiQBt4hCWd6PgC00EETzak3YXTH/WNDiYvtM9eisvDHOeF8bj9CKoRxFLBIHu1qY9//ax/sTgm2Irl436XKyp1RJF1W5KIMWuY0E4vbCS7GZRu6B793ixiEfsqvJdhwqnxnVsf4NFi3WhpRCPPqXZ9GUeWODNQysweI0ORECdFJWqeYoKxqwM8SIdmncCiUBdsnm+gA7RjQIRNw7FokPfHcenDS27ZISmLchWbS6txkxWTPjWPPiQp/fQllESwgAttX5RiyH7My1NdQXFp9FQIMvGiM6gHqeFRwiUlYWCPEEsw9q2NEUersETgNU2cRRrxg8cCliWwZlkSygsDVrMOucOTYgq3UcLX7dvLrwGXn2KG3rMPhquKmAgwZQ9VNab00tRnrrU77XOwZ8CNwboURzOgXM4ygkRVLBJ5X48RD5A3A4JSLg4iX/fu6X5DTr9zFlY824uFu8Y2blTvI+ExvwSOQZBkQi8Na9szvo0kFjr+KDBhyVqaftNlMBGtpfzjCwb2oE/UnE1lJGi6y9gve/eB1Pf+GhDgFZ9P0z1qJy3NyQGeI5+wyDriWgkhY9tT9PhXnvqXxhZpZXT9lS2B1AM6v7LtWD8DK4fDjYyJqYfMB8M04E6vmhmZpxak3qvFPFovykRjSde0syQxmmlY8NUZqriekQ1NgO9ybK1SHthZbcD5XF2fV0x1CqFpThVGfWY/XsFle8DQEF9tzKZIROTXhhVK8/sdiNDNn4hqpgy1lL1qC/MABAEYzyQ6iSuvsJzkrmx0RAjsImRz4JKQdpyKhnhAhNxGBy3K5V14KXWKBtGhSxMEhMM0FHYhCVCcKQ7QqZfhqELpU5RmG+CaJBKbJ0aLAZvb1unmV4X3DABU7g6M/GDT8cZa28mrPWRZS4eGNzZIddkXjnjoh/GbWd3WD90nlbo6aDxj8FX8BMt+A+jmNKM6YBc8EwSHji3I+pO/H1EUUYfwX+q3k3rmAiddBdhcOb2MdIQiLFJu3tVNow/eTpCuqFDu82yhlwCAJhq8gJ1EOpflN8L0FcVB1QmfPFuySE2B/6wuFV7RolsCC1vf1JhcVsOuvs+LvzQ6GbkeFbaN89xeSGbrhejUQb4UmAkHQBm3bSzTAz5VfGTO8+ou/HT2mfkgXwUae2Uq2Rl9hUGao1hGjDdXVN7oCKe9LCr1HDyh8JnWPGIPaHgjij1mOON+hcaXAoEOTkAH8UA+5tQ+phWVDpe5PoimzDb7wrZd48JS5oytH0vzSTivw8/4B8sNQI0qsPsD11Yu/TwYsZ7p90hmfvcOIVhC0GysAMvN3dh/iuM6e1F5dRBLSVB3pvBJnb3UQyu3sQtfP+NSitUCkSi1LqtjXJzyYNVxkcS4C5UIqpoRDz7MuSb4C0X+kc1oZ5vHaiv3B9H1fmdXOKt4R5vLvIIPvWCmUL/Bga4QLXheZivJiFxzpYIb9jnb1pjZ6XgYu8XhOlhQQnXXLT753Kl+51DCVk/MqW0cVfLbgn+uhl3dCjrM+0sKF25OgX9AAC+88ePhlZp6jR3LAkbJTIOA213sbwx0q/J2fUi/RSHeO4oHsx4Zb+w2xd29vC13hAXAwC9eTlV100WbS/MIwmCEU/98lAHMhDTfdRHORizHhLEDYg6QxjI7iuITZCf3JMQcCq0xQGrgZ7xRtzt3sz7vEswlTJxJbwmvAlmphyDEveKlRy+CkJF0e8Fss1PxxK0VftcfwFjcbrHvGr26y0uTm1fZo7nNcEwgoFI2iSlDOmGtP1FReFEm36+3t4PFazjcv6nVjboanroJ2MrDu/ZQikFWhaIVOaQbPMzFjZZHmlxuVXw0QW9h849czMITEt7gtj2+SeKtloGFQkpH5SH9FQ8LSLRKUrua7d1Wt5PpM+vNlyZtsKdQD9FoRM1PBZvHQ0HZxOLfLVN8mP2QXAcjb0N2wnSVcnGrQsYJq33Pat9kw5L+lhTac86Gv6mrsHcx1nCmNFV1fFPW+4cVgvgEGokpj7unIK5ov0GoSOz8GvQcNwZlyMPyI/fIdTQdq+pXjSkn+iZWjmDS+IQD2iFwlVAb00yF5RvYjKBwxqOX23t00eENtAQs2PKjcQFw2Y05aenbuQdKMNiWyFNUSnVN7oqH5HAIhLJogLlHk6bCS70u+9txFKtEn+gxJl3EP1VXYgv3JETwpkoPgR/gNRKRrm9ZjMt+7fpjlb2yO+QStM1+CK95s+gYqhn92uZRR7CUpzZyxL5pJVXEbhFIfO+mHsg3wORCFQZv3uIvNHELVz0QnDGDe0BYbAY0lKYhUrdtP+TY7Em59R3T6aJcuUHRlVXuYsJTOh/zvd9pF/mwEi38EqcmxwgYipDkyjRqv+9QmGr2ss2kKsqm8TSZftYC3R4HCmLMw3sz30z3CPL2MXDhL7K7NNz+m5hWUGCI9gGBl+T0dsTTvbj/1520l59ZoDwiajeYTQMRtFCLhoqeLPM1Egmy9P5BOgSMLF0kauYEKaMmCe/CFdqmOYLIdKQnL0OzhGQsEwxOMyAfbBxT74fIyq6z9Pj6VNy21AyfwX0sAxLmySLYYJ7JkVHmzidVNlioi616PQ/0cTwReqZKttbBtuLkC6Il2rHwZ/i014Fye8Lmva32wpuSMsVylTpL+04BSRXupwUTMlzlk0KBsGYXuOsQgiLJL/EzHZL1MhnuRxIFOHTiFhlFVfiMh4J5GjtgAJXk8wrLk7t85+HJM5hiB8DX3cU5i9zx3Sfrm4XBxGUrabXuNJqrp6o6Y9PClpdOXl+DxTAqhVTzjCny2QLTHhln+MUES69bdVnruDQ1t48jP8ybGsivKmMqYiCG//FrOo7rnWKboPWnT1A696KFig9/7P1hDdZmt1HuMKaJ/vUMW4qIeYI525HXLB0HLCEVgmZrLSlzh9WghGxhegzwPIlt4zqi5bAuirlBGuKsaGVdXJ7FI1ywUARHp5SUxdkYeQGKKXGbj0+q33cxYdpCwHH5qs4OGnSGbMB0417Y41QiYybyCdFT9s/RqbezaygqU5EyvlTBvQVc9XFp0LhJXCQYdVCp9FoAjxucaQYga3vX9nL3cqzfULoIpoV4ZDYJiXhBTToTFqJsutP329UzWmlhMPlA2J2RrKRW+HFLzASJ0tt6O5UFsvBSRuMOZDrtW354k9MzstLvyvGqNelL2JmGp1IiYuYp3/AtVL0jevZiXWJhNT0XY3+U6r8PgZRSC2pMtWr9SHLOr4gL+Al4qpdgwLTJhUPQmBWR/VTUKAbjwXF96SHkiOW1r6w+hlDiBKiqnkQjyYJgl2WrgEGT8/FK1+eVA17mVGyT2435z6YtNdeRvQKc66hABKSdxO7DZXgYBIf7cInuIZjnVrp7sJjbjOiESukWfNzPUYRVytyb4KAQezOtBqSfCp/Bzt34FQp/zYw6VkhymZ0px2wPuORC6IGLH6t7bWM1qae307t4C+xmj4sdO+73Dp1rTRxCjLzd4Z8wW5KTjarOU+4ZgXaOsn6fyTwraUhAfOP2OrJGYOPimsa70tHYtyKwZS7RyUBJX2FRDR/sYrnqwjEsfXCRmO/8z1F2jHguo4hI7spJHcmQPW4eS13hhJkqgONsMxKEf6baHuGUo6ZgpqUkLdP27FPUJvHSbntZLADDfJjy29xuMI24F5LA3jakV/1qlwwdiycXgu7BBtj/P/ySNmDX6dlvyxMaF/ytjSQ3qQgyihkKyDRW1TqYtFM271qJGGAb94hVr772S+Yy8RBZQByH3G4xHOh5af0IKir34I1/Hl0AWqNzkSLpb4+yWfmBRUw03u5CXd5gPew2R1/EukfJtLgu5PIImK792XNzrH5ZZ51ClF/FcDjPmvmNxn8fSm2rebjpufh73b4L4zs6d3FIYvSva6txElA1zn/2jih3PBN/HvodAuOlSHRFnjfR2kcNFKRkzlUH0yi5qKHpz1uSmwMphHuEH/Qe6HzFQ54PIYErYvHtWkr3rDQ+jAqUoUbouQdxCcpfobvqdMEHHxXQFgc9UTk50+PWc5/g6W7767vPiWu6tcBIkBBE3gG+o8s6jafaXPGnLuqeKmQJp8L8h72Eyg1uqvZRWdhQ3tu+aoduGohraou6JAjKL0qOkr75xSNGH0maldo6Er0FBIo8evOl84k0cwDLAJQBJaCpwMv2vQKT+cdfvW5ntNNdB3MaLUSh/PMPl+tQLvG+Q0mfG2dTpKqnIK8I/r+oZi84GL7wx4np7VdIAvfLxr2NdHGD+w0vvO41814pzIZMs+XpGt769o6FwNOBu9d491lrzkuDdP4kmHyuf6GiEpEJTLSLsMdsNuqXemJimuxqwmCVBu+yWVIBcTncmtk3B3ci2JpOmw7/KCz3IY/D5//u3rlv4YsQh6riHukLHxxlBqYIh6lAtBQxNE8U1KcMkOOVVnunRrcVB8Bou7FSVrhLS877Lo3vYqc2KwwJDrWbivTPLjS5Wu24HoUoAYuiPEmWQFWP0wFBYyLuMIBxk7fxACJKbLJAeuctANzXlrFNiLrVjAGxAHO3IuN2L67mApLDOgw/rgCOjZNoeCBo4Wk4Myqe+TZ8ptqLBh1uhLzhRTDXwTc1NIgXZL2qCd2yQnPGBNT9QLSuhrO5ZaU5NUycAE3k76/7grXBP1wpUKQE9rtCfRzgiBiDj/b8kkbXB9EaEdHluxkKZ+2npZdo06/iXl60N5CU8SXShNsxgIJQxtxQW4Nkh/wPZ1bnEbcvjLGUve+eaDQAAAA="
+  },
+  "highlights": [
+    "Stage 6 mois • Dès mars 2027",
+    "Île-de-France • Permis B",
+    "Anglais C1 (TOEIC 950)"
+  ],
+  "navigation": [
+    {
+      "id": "profil",
+      "label": "Profil"
+    },
+    {
+      "id": "projets",
+      "label": "Projets"
+    },
+    {
+      "id": "experiences",
+      "label": "Expériences"
+    },
+    {
+      "id": "formation",
+      "label": "Formation"
+    },
+    {
+      "id": "competences",
+      "label": "Compétences"
+    },
+    {
+      "id": "complements",
+      "label": "Langues \u0026 intérêts"
+    },
+    {
+      "id": "contact",
+      "label": "Contact"
+    }
+  ],
+  "sections": {
+    "profile": "Profil",
+    "projects": "Projets",
+    "experience": "Expériences professionnelles",
+    "education": "Formation",
+    "skills": "Compétences",
+    "languages": "Langues",
+    "interests": "Centres d'intérêt",
+    "contact": "Contact"
+  },
+  "profile": "Étudiant en Master 1 Stratégie et Management International à l'Université Paris-Saclay, je recherche un stage de 6 mois à partir de mars 2027 au sein d'un environnement dynamique et stimulant. Porteur d'un projet entrepreneurial autour de l'IA générative, j'ai développé une forte autonomie sur des enjeux transverses : études de marché, conception itérative de solutions IA, développement commercial, suivi de KPIs, formalisation de processus et création de supports visuels. Je souhaite mettre ma rigueur analytique, ma polyvalence et ma capacité à vulgariser des sujets techniques auprès des équipes métiers au service de vos projets stratégiques et opérationnels.",
+  "projects": [
+    {
+      "year": "2026",
+      "title": "Projet Entrepreneurial « Thesisfic »",
+      "focus": "Produit IA, Business \u0026 Création",
+      "organization": "Master 1 Université Paris-Saclay, en lien avec l'incubateur CentraleSupélec",
+      "details": [
+        "Enquête terrain : 16 entretiens décideurs/utilisateurs et 52 questionnaires ; veille concurrentielle, cadrage de la proposition de valeur et modélisation financière.",
+        "Conception, tests et itérations rapides de 3 versions MVP d'une solution SaaS intégrant l'IA générative via API LLM (modèles Mistral).",
+        "Prospection et suivi CRM de 99 contacts, démos en direct, guides utilisateurs et lancement de 4 pilotes / POC en cours pour 2027.",
+        "Création des supports de pitch sur Canva et montage vidéo sur CapCut."
+      ]
+    },
+    {
+      "year": "2026",
+      "title": "Learning Expedition \u0026 Diagnostic Organisationnel",
+      "focus": "Conseil Régional d'Île-de-France (CRIDF)",
+      "organization": "Master 1 Université Paris-Saclay",
+      "details": [
+        "Entretiens semi-directifs au sein d'une organisation de 10 000 agents pour analyser les pratiques collaboratives et les enjeux métiers.",
+        "Identification d'axes d'amélioration continue, création de supports de synthèse visuels et présentation orale des recommandations devant la direction."
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "role": "Gestionnaire Administratif \u0026 Opérationnel",
+      "organization": "SGAMI Sud-Est (Ministère de l'Intérieur)",
+      "location": "Lyon",
+      "dates": "Janvier 2025 – Juin 2025",
+      "details": [
+        "Gestion simultanée de dossiers opérationnels et consolidation de tableaux de bord Excel.",
+        "Formalisation et mise à jour des procédures internes, rédaction de comptes rendus et coordination inter-services."
+      ]
+    },
+    {
+      "role": "Missions Étudiantes \u0026 Opérationnelles",
+      "organization": "CRIT Intérim \u0026 Aux Petites Serviettes",
+      "location": "",
+      "dates": "2021 – 2025",
+      "details": [
+        "Exécution fiable sous forte cadence, autonomie immédiate, travail d'équipe et sens du contact client en environnement exigeant."
+      ]
+    },
+    {
+      "role": "Stages de Découverte Professionnelle",
+      "organization": "Terre et Lac / Zeus Sécurité",
+      "location": "",
+      "dates": "2020 – 2021",
+      "details": [
+        "Immersion en entreprise et découverte du développement commercial, du suivi de projets et des outils métiers.",
+        "Participation à la préparation d'offres et de présentations clients."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "degree": "Master 1 Stratégie et Management International",
+      "school": "Université Paris-Saclay",
+      "dates": "2026 – 2027",
+      "details": "Stratégie d'entreprise, diagnostic stratégique, croissance internationale, développement commercial, gestion de projet, transformation digitale, conduite du changement, gouvernance et analyse de données."
+    },
+    {
+      "degree": "Licence Gestion et Management",
+      "school": "IAE Lyon, Université Jean Moulin Lyon 3",
+      "dates": "2023 – 2026",
+      "distinction": "Mention Bien",
+      "details": "Incluant 1 an d'échange Erasmus à la Faculty of Management, University of Łódź (Pologne), cursus 100 % en anglais : marketing, gestion, analyse économique et statistique sous R et Excel."
+    },
+    {
+      "degree": "Baccalauréat Général",
+      "school": "Lycée Charles de Foucauld",
+      "dates": "2023",
+      "distinction": "Mention Bien",
+      "details": "Spécialités Mathématiques et SES."
+    }
+  ],
+  "skills": [
+    {
+      "category": "Stratégie, Gestion de Projet \u0026 Business",
+      "level": "Mise en pratique",
+      "items": [
+        "Études de marché",
+        "Benchmarks",
+        "Veille concurrentielle",
+        "Suivi de KPIs",
+        "Coordination multi-dossiers",
+        "Appels d'offres",
+        "Go-to-market",
+        "Prospection",
+        "Démos produit",
+        "CRM"
+      ]
+    },
+    {
+      "category": "IA Générative \u0026 Data",
+      "level": "Pratique appliquée",
+      "items": [
+        "LLM (ChatGPT, Claude, Mistral)",
+        "Intégration d'API LLM",
+        "Notions NLP / RAG",
+        "Prototypage rapide",
+        "Tests et automations IA",
+        "Analyse statistique sous R",
+        "Excel avancé"
+      ]
+    },
+    {
+      "category": "Création, Documentation \u0026 Conduite du Changement",
+      "level": "Autonomie opérationnelle",
+      "items": [
+        "Entretiens métiers",
+        "Vulgarisation technique",
+        "Guides utilisateurs et procédures",
+        "Synthèse exécutive",
+        "PowerPoint",
+        "Canva",
+        "CapCut"
+      ]
+    }
+  ],
+  "languages": [
+    {
+      "name": "Français",
+      "level": "Langue maternelle"
+    },
+    {
+      "name": "Anglais",
+      "level": "C1",
+      "detail": "TOEIC 950/990, 1 an d'études en anglais"
+    },
+    {
+      "name": "Allemand",
+      "level": "B1 — Intermédiaire"
+    }
+  ],
+  "interests": [
+    {
+      "title": "Basketball en compétition",
+      "detail": "10 ans"
+    },
+    {
+      "title": "IA \u0026 Ouverture internationale",
+      "detail": "Veille et test d'outils IA générative, année en Pologne, séjours en Europe et au Maroc"
+    }
+  ]
+}</script>
     <script type="module" src="/src/main.js"></script>
-  </body>
-</html>
+  
+
+</body></html>
