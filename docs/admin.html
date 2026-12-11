@@ -1,0 +1,743 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0F172A">
+  <title>Atelier CV · Éditeur local</title>
+  <style>
+    :root{color-scheme:light;--ink:#132a29;--muted:#60716d;--line:#dce5e1;--paper:#fff;--wash:#f3f7f5;--teal:#12645b;--lime:#d8f36a;--red:#a43d32;--shadow:0 12px 32px #142b2412;font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}*{box-sizing:border-box}body{margin:0;color:var(--ink);background-color:var(--wash);background-image:linear-gradient(#dbe7e233 1px,transparent 1px),linear-gradient(90deg,#dbe7e233 1px,transparent 1px);background-size:34px 34px}button,input,textarea{font:inherit}button{cursor:pointer}.topbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:14px;padding:12px clamp(16px,3vw,42px);background:#102b2a;color:#fff;box-shadow:0 4px 20px #06181530}.brand{display:flex;align-items:center;gap:11px;margin-right:auto;color:#fff;text-decoration:none;font-size:13px;font-weight:800;letter-spacing:.02em;white-space:nowrap}.brand-mark{display:grid;width:34px;height:34px;place-items:center;border-radius:50%;background:var(--lime);color:var(--ink);font-size:12px}.toolbar{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}.button{display:inline-flex;min-height:38px;align-items:center;justify-content:center;gap:8px;padding:8px 13px;border:1px solid #ffffff3b;border-radius:5px;background:transparent;color:inherit;font-size:12px;font-weight:700;transition:background .18s ease,border-color .18s ease}.button:hover{background:#ffffff18;border-color:#ffffff75}.button:focus-visible,.field-control:focus-visible,.tab-button:focus-visible{outline:3px solid #b9d65c;outline-offset:2px}.button.primary{border-color:var(--lime);background:var(--lime);color:#152723}.button.primary:hover{background:#e8ff8b}.button.light{border-color:var(--line);background:#fff;color:var(--ink)}.button.light:hover{background:#eff7f3;border-color:#a8c6b8}.button.danger{border-color:#e8c1bd;color:var(--red)}.button:disabled{cursor:not-allowed;opacity:.45}.status{max-width:180px;color:#d4e5dc;font-size:11px;line-height:1.35}.status.error{color:#ffd2c9}.workspace{display:grid;grid-template-columns:minmax(0,1.13fr) minmax(330px,.87fr);gap:24px;width:min(1440px,100%);margin:0 auto;padding:30px clamp(16px,3vw,42px) 60px}.editor-panel{min-width:0}.page-intro{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin:0 0 18px}.eyebrow{margin:0 0 7px;color:var(--teal);font-size:10px;font-weight:800;letter-spacing:.15em;text-transform:uppercase}.page-intro h1{margin:0;font-size:clamp(25px,3vw,34px);line-height:1.08;letter-spacing:0}.page-intro p{max-width:490px;margin:9px 0 0;color:var(--muted);font-size:13px;line-height:1.6}.section-tabs{display:flex;gap:5px;overflow-x:auto;padding:5px 0 13px;scrollbar-width:thin}.tab-button{flex:none;padding:7px 10px;border:1px solid var(--line);border-radius:4px;background:#fff;color:#425650;font-size:11px;font-weight:700}.tab-button:hover{border-color:#85b2a3;color:var(--teal)}.editor-section{margin:0 0 14px;padding:18px;border:1px solid var(--line);border-radius:7px;background:#ffffffed;box-shadow:0 3px 12px #16392b08;scroll-margin-top:84px}.section-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:0 0 15px}.section-heading h2{margin:0;font-size:16px;line-height:1.25}.section-heading p{margin:5px 0 0;color:var(--muted);font-size:11px;line-height:1.45}.field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:grid;min-width:0;gap:6px}.field.wide{grid-column:1/-1}.field-label{color:#334b44;font-size:11px;font-weight:750}.field-control{width:100%;min-height:39px;padding:9px 10px;border:1px solid #cbd9d3;border-radius:4px;background:#fff;color:var(--ink);font-size:13px;line-height:1.45}.field-control:focus{border-color:#4f9586;outline:none;box-shadow:0 0 0 3px #8ac5ac35}.field-control::placeholder{color:#97a59f}.field-control.textarea{min-height:88px;resize:vertical}.field-hint{margin:0;color:var(--muted);font-size:10px;line-height:1.45}.photo-tools{display:flex;align-items:center;gap:13px;flex-wrap:wrap}.photo-thumb{width:68px;height:68px;border:1px solid var(--line);border-radius:50%;background:#eef4f1;object-fit:cover}.photo-actions{display:flex;flex-wrap:wrap;gap:7px}.collection{display:grid;gap:11px}.collection-item{min-width:0;padding:14px;border:1px solid #dfe8e3;border-radius:5px;background:#fbfdfc}.item-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.item-count{color:#72827c;font:700 10px ui-monospace,SFMono-Regular,Menlo,monospace;text-transform:uppercase;letter-spacing:.08em}.item-actions{display:flex;align-items:center;gap:5px}.item-actions .button{min-height:30px;padding:5px 8px;font-size:10px}.nested-list{display:grid;gap:7px;margin-top:12px;padding-top:12px;border-top:1px solid #e3ebe7}.nested-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}.nested-heading strong{color:#455a52;font-size:11px}.nested-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:start}.nested-row .field-control{min-height:35px;font-size:12px}.nested-row .button{min-height:35px;padding:6px 9px}.empty-list{margin:0;color:#82918b;font-size:11px}.photo-input,.file-input{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;clip-path:inset(50%)}.preview-panel{position:sticky;top:80px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:18px;border:1px solid var(--line);border-radius:7px;background:#e8efeb;box-shadow:var(--shadow)}.preview-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}.preview-head h2{margin:0;font-size:15px}.preview-head p{margin:4px 0 0;color:var(--muted);font-size:10px}.preview-badge{padding:5px 8px;border-radius:3px;background:#d8f2e7;color:#195a48;font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.07em}.resume-sheet{max-width:720px;min-height:560px;margin:0 auto;padding:clamp(18px,3vw,34px);background:#fff;box-shadow:0 5px 20px #142b2414}.resume-hero{padding:22px;border-radius:4px;background:linear-gradient(135deg,#102b2a,#174d48);color:white}.resume-topline{margin:0 0 12px;color:#ddf27a;font-size:9px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.resume-name-row{display:flex;align-items:center;gap:14px}.resume-name{margin:0;font-size:clamp(22px,3vw,32px);line-height:1.1}.resume-photo{width:60px;height:60px;flex:none;border:2px solid #d8f36a;border-radius:50%;object-fit:cover}.resume-target{margin:12px 0 0;color:#e3f2ee;font-size:12px;line-height:1.6}.resume-tagline{margin:9px 0 0;color:#c5ded6;font-size:10px;line-height:1.5}.resume-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:13px;color:#ebf8ce;font-size:9px}.resume-email{display:block;width:fit-content;margin-top:10px;color:#fff;text-decoration:underline;text-underline-offset:3px;font-size:10px}.resume-section{padding:19px 0 15px;border-bottom:1px solid #e5ece8}.resume-section:last-child{border-bottom:0}.resume-section h3{margin:0 0 10px;color:#145c52;font-size:12px;letter-spacing:.06em;text-transform:uppercase}.resume-copy{margin:0;color:#43554f;font-size:10px;line-height:1.7;white-space:pre-wrap}.resume-entry{margin:0 0 12px;padding-left:10px;border-left:2px solid #d8f36a}.resume-entry:last-child{margin-bottom:0}.resume-entry h4{margin:0;color:#142a27;font-size:11px;line-height:1.5}.resume-entry p{margin:3px 0 0;color:#697973;font-size:9px;line-height:1.55}.resume-entry ul{margin:5px 0 0;padding-left:14px;color:#586861;font-size:9px;line-height:1.65}.resume-skills{display:flex;flex-wrap:wrap;gap:5px;margin:7px 0 0;padding:0;list-style:none}.resume-skills li{padding:4px 6px;border:1px solid #e1e9e5;border-radius:3px;color:#465952;font-size:8px}.resume-level{display:inline-block;margin-top:5px;padding:3px 6px;border-radius:9px;background:#e6f4ee;color:#165c50;font-size:8px;font-weight:700}.preview-empty{display:grid;min-height:380px;place-items:center;padding:24px;color:var(--muted);text-align:center;font-size:13px;line-height:1.6}.bottom-note{margin-top:14px;color:#71817b;font-size:10px;line-height:1.6}.noscript{margin:16px;padding:12px;border:1px solid #d7a29c;background:#fff5f3;color:#7a2c25}.preview-hidden{display:none!important}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    @media(max-width:1050px){.topbar{flex-wrap:wrap}.brand{margin-right:auto}.status{order:3;max-width:none;width:100%}.workspace{grid-template-columns:minmax(0,1fr) minmax(300px,.8fr);gap:14px}.preview-panel{padding:12px}}
+    @media(max-width:760px){.topbar{position:static;gap:10px}.toolbar{justify-content:flex-start;width:100%}.button{min-height:36px;padding:7px 10px}.workspace{grid-template-columns:minmax(0,1fr);padding-top:20px}.preview-panel{position:static;max-height:none;grid-row:1}.preview-hidden{display:none!important}.page-intro{align-items:flex-start;flex-direction:column}.editor-section{padding:15px}.resume-sheet{padding:16px}}
+    @media(max-width:480px){.field-grid{grid-template-columns:1fr}.field.wide{grid-column:auto}.toolbar .button{font-size:10px}.section-heading{align-items:center}.resume-hero{padding:17px}.resume-photo{width:50px;height:50px}}
+  </style>
+  <style>
+    @font-face{font-family:"Inter Variable";font-style:normal;font-weight:100 900;font-display:swap;src:url("./inter-latin-wght-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+    @font-face{font-family:"Inter Variable";font-style:normal;font-weight:100 900;font-display:swap;src:url("./inter-latin-ext-wght-normal.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+    :root{font-family:"Inter Variable",Inter,ui-sans-serif,system-ui,sans-serif;--ink:#0F172A;--muted:#475569;--line:#CBD5E1;--wash:#F8FAFC;--teal:#4F46E5;--lime:#4F46E5}
+    body{color:#0F172A;background-color:#F8FAFC;background-image:linear-gradient(#0F172A0A 1px,transparent 1px),linear-gradient(90deg,#0F172A0A 1px,transparent 1px)}
+    .topbar{background:#0F172A}
+    .brand-mark{background:#4F46E5;color:#fff}
+    .button.primary{border-color:#4F46E5;background:#4F46E5;color:#fff}
+    .button.primary:hover{border-color:#4338CA;background:#4338CA}
+    .button.light:hover{border-color:#4F46E5;background:#F8FAFC;color:#0F172A}
+    .button:focus-visible,.field-control:focus-visible,.tab-button:focus-visible{outline-color:#4F46E5}
+    .tab-button:hover{border-color:#4F46E5}
+    .eyebrow,.tab-button:hover,.resume-section h3{color:#4F46E5}
+    .field-control:focus{border-color:#4F46E5;box-shadow:0 0 0 3px #4F46E535}
+    .preview-panel{background:#E2E8F0}
+    .resume-hero{background:linear-gradient(135deg,#0F172A,#1E1B4B)}
+    .resume-topline{color:#C7D2FE}
+    .resume-entry{border-left-color:#4F46E5}
+    .resume-skills li{border-color:#CBD5E1}
+    .resume-level,.preview-badge{background:#EEF2FF;color:#3730A3}
+    .resume-email{color:#fff}
+  .resume-layout{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center}
+  .resume-layout.no-photo{grid-template-columns:1fr}
+  .resume-layout.no-photo .resume-copy-column{text-align:center}
+  .resume-layout.no-photo .resume-name-row,.resume-layout.no-photo .resume-badges{justify-content:center}
+  .resume-photo-frame{width:112px;height:112px;padding:3px;border:2px solid #4F46E5;border-radius:16px;box-shadow:0 0 26px #4f46e566}
+  .resume-photo{display:block;width:100%;height:100%;border:0;border-radius:11px;object-fit:cover;object-position:center}
+  .resume-badges{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:5px;margin:12px 0 0;padding:0;list-style:none}
+  .resume-badges li{display:inline-flex;align-items:center;gap:5px;padding:5px 7px;border:1px solid #ffffff40;border-radius:9999px;background:#ffffff1a;color:#fff;font-size:8px;font-weight:650;line-height:1.35}
+  .resume-badges li:before{width:5px;height:5px;border-radius:50%;background:#C7D2FE;content:""}
+  .resume-layout.with-photo .resume-copy-column{text-align:left}
+  .resume-layout.with-photo .resume-name-row{justify-content:flex-start}
+  .resume-layout.with-photo .resume-badges{justify-content:flex-start}
+  @media(max-width:760px){.resume-layout{grid-template-columns:1fr}.resume-layout.with-photo .resume-photo-frame{grid-row:1;margin:0 auto}.resume-layout.with-photo .resume-copy-column{grid-row:2;text-align:center}.resume-layout.with-photo .resume-name-row,.resume-layout.with-photo .resume-badges{justify-content:center}}
+  @media print{.resume-photo-frame{box-shadow:none}.resume-badges li{border-color:#CBD5E1;background:#F8FAFC;color:#0F172A}.resume-badges li:before{background:#4F46E5}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./index.html" aria-label="Retour au CV">
+      <span class="brand-mark">CV</span><span>ATELIER CV</span>
+    </a>
+    <p id="status" class="status" role="status" aria-live="polite">Chargement du CV…</p>
+    <div class="toolbar" aria-label="Actions du CV">
+      <button id="load-source" class="button" type="button">Charger index.html</button>
+      <button id="toggle-preview" class="button" type="button" aria-expanded="true">Masquer l’aperçu</button>
+      <button id="export-json" class="button" type="button" disabled>Exporter JSON</button>
+      <button id="import-json" class="button" type="button">Importer JSON</button>
+      <button id="publish" class="button primary" type="button" disabled>Publier · télécharger index.html</button>
+    </div>
+  </header>
+  <input id="source-file" class="file-input" type="file" accept=".html,text/html" aria-label="Sélectionner le fichier index.html">
+  <input id="json-file" class="file-input" type="file" accept=".json,application/json" aria-label="Sélectionner un fichier JSON de CV">
+  <main class="workspace">
+    <section class="editor-panel" aria-labelledby="page-title">
+      <div class="page-intro">
+        <div>
+          <p class="eyebrow">Éditeur local · aucune donnée envoyée</p>
+          <h1 id="page-title">Votre CV, à portée de main.</h1>
+          <p>Les changements sont enregistrés dans ce navigateur. Chargez le fichier index.html depuis le projet pour commencer, ou importez une sauvegarde JSON.</p>
+        </div>
+        <button id="show-preview" class="button light" type="button">Voir l’aperçu</button>
+      </div>
+      <nav id="section-tabs" class="section-tabs" aria-label="Aller à une section"></nav>
+      <div id="editor-root"></div>
+      <p class="bottom-note">L’outil fonctionne sans compte ni base de données. Le bouton Publier télécharge un nouveau fichier <strong>index.html</strong> ; remplacez ensuite celui à la racine du projet.</p>
+    </section>
+    <aside id="preview-panel" class="preview-panel" aria-labelledby="preview-title">
+      <div class="preview-head">
+        <div><h2 id="preview-title">Aperçu du CV</h2><p>Mis à jour pendant la saisie</p></div>
+        <span class="preview-badge">Brouillon</span>
+      </div>
+      <div id="cv-preview" class="resume-sheet"><div class="preview-empty">Chargez votre fichier index.html ou importez une sauvegarde JSON pour afficher l’aperçu.</div></div>
+    </aside>
+  </main>
+  <noscript><p class="noscript">Activez JavaScript dans votre navigateur pour utiliser l’éditeur local.</p></noscript>
+
+  <script>
+    (() => {
+      'use strict'
+
+      const draftKey = 'edgar-giraud-cv-draft-v1'
+      const safeImagePattern = /^data:image\/(?:webp|jpeg);base64,[A-Za-z0-9+/]+={0,2}$/
+      const sectionDefinitions = [
+        ['identity', 'En-tête'],
+        ['profile', 'Profil'],
+        ['projects', 'Projets'],
+        ['experience', 'Expériences'],
+        ['education', 'Formation'],
+        ['skills', 'Compétences'],
+        ['languages', 'Langues'],
+        ['interests', 'Centres d’intérêt'],
+        ['contact', 'Contact'],
+      ]
+      let cvData = null
+      let sourceHtml = ''
+      let printPreviewVisible = true
+      const editorRoot = document.querySelector('#editor-root')
+      const previewRoot = document.querySelector('#cv-preview')
+      const statusNode = document.querySelector('#status')
+      const previewPanel = document.querySelector('#preview-panel')
+      const publishButton = document.querySelector('#publish')
+      const exportButton = document.querySelector('#export-json')
+
+      function plain(value) {
+        return typeof value === 'string' ? value : value == null ? '' : String(value)
+      }
+
+      function node(tag, className = '', text) {
+        const element = document.createElement(tag)
+        if (className) element.className = className
+        if (text !== undefined) element.textContent = plain(text)
+        return element
+      }
+
+      function setStatus(message, isError = false) {
+        statusNode.textContent = message
+        statusNode.classList.toggle('error', isError)
+      }
+
+      function validateCv(value) {
+        const isRecord = (entry) => entry !== null && typeof entry === 'object' && !Array.isArray(entry)
+        const requireRecord = (entry, label) => {
+          if (!isRecord(entry)) throw new Error(`${label} doit être un objet JSON.`)
+        }
+        const requireString = (entry, key, label, optional = false) => {
+          if (optional && entry[key] == null) return
+          if (typeof entry[key] !== 'string') throw new Error(`${label} doit être un texte.`)
+        }
+        const requireStringArray = (entry, key, label) => {
+          if (!Array.isArray(entry[key]) || !entry[key].every((item) => typeof item === 'string')) {
+            throw new Error(`${label} doit être une liste de textes.`)
+          }
+        }
+        requireRecord(value, 'Le CV')
+        requireRecord(value.identity, 'L’en-tête')
+        ;['name', 'target', 'tagline', 'location', 'mobility', 'email'].forEach((key) => requireString(value.identity, key, `En-tête · ${key}`))
+        if (value.publicUrl == null) value.publicUrl = ''
+        requireString(value, 'publicUrl', 'URL publique du CV')
+        if (!Array.isArray(value.highlights) || value.highlights.length !== 3 || !value.highlights.every((item) => typeof item === 'string')) {
+          throw new Error('L’en-tête doit contenir exactement trois badges textuels.')
+        }
+        requireString(value.identity, 'photo', 'Photo', true)
+        if (value.identity.photo && (value.identity.photo.length > 2000000 || !safeImagePattern.test(value.identity.photo))) {
+          throw new Error('La photo doit être une image WebP ou JPEG intégrée en base64. Réimportez-la depuis l’éditeur photo.')
+        }
+        requireString(value, 'profile', 'Profil')
+        requireRecord(value.sections, 'Les titres de sections')
+        ;['profile', 'projects', 'experience', 'education', 'skills', 'languages', 'interests', 'contact'].forEach((key) => requireString(value.sections, key, `Titre · ${key}`))
+        if (!Array.isArray(value.navigation) || !value.navigation.every((entry) => isRecord(entry) && typeof entry.id === 'string' && typeof entry.label === 'string')) {
+          throw new Error('La navigation doit être une liste de liens textuels.')
+        }
+        const requireCollection = (key) => {
+          if (!Array.isArray(value[key]) || !value[key].every(isRecord)) throw new Error(`La section « ${key} » doit être une liste d’éléments.`)
+        }
+        requireCollection('projects')
+        value.projects.forEach((item, index) => {
+          ;['year', 'title', 'focus', 'organization'].forEach((key) => requireString(item, key, `Projet ${index + 1} · ${key}`))
+          requireStringArray(item, 'details', `Projet ${index + 1} · détails`)
+        })
+        requireCollection('experience')
+        value.experience.forEach((item, index) => {
+          ;['role', 'organization', 'location', 'dates'].forEach((key) => requireString(item, key, `Expérience ${index + 1} · ${key}`))
+          requireStringArray(item, 'details', `Expérience ${index + 1} · détails`)
+        })
+        requireCollection('education')
+        value.education.forEach((item, index) => {
+          ;['degree', 'school', 'dates', 'details'].forEach((key) => requireString(item, key, `Formation ${index + 1} · ${key}`))
+          requireString(item, 'distinction', `Formation ${index + 1} · distinction`, true)
+        })
+        requireCollection('skills')
+        value.skills.forEach((item, index) => {
+          ;['category', 'level'].forEach((key) => requireString(item, key, `Compétence ${index + 1} · ${key}`))
+          requireStringArray(item, 'items', `Compétence ${index + 1} · éléments`)
+        })
+        requireCollection('languages')
+        value.languages.forEach((item, index) => {
+          ;['name', 'level'].forEach((key) => requireString(item, key, `Langue ${index + 1} · ${key}`))
+          requireString(item, 'detail', `Langue ${index + 1} · détail`, true)
+        })
+        requireCollection('interests')
+        value.interests.forEach((item, index) => {
+          ;['title', 'detail'].forEach((key) => requireString(item, key, `Centre d’intérêt ${index + 1} · texte`))
+        })
+        return value
+      }
+
+      function safeJson(value) {
+        const escapes = { '<': '\\u003c', '>': '\\u003e', '&': '\\u0026', '\u2028': '\\u2028', '\u2029': '\\u2029' }
+        return JSON.stringify(value, null, 2).replace(/[<>&\u2028\u2029]/g, (character) => escapes[character])
+      }
+
+      function readCvFromHtml(html) {
+        const parsed = new DOMParser().parseFromString(html, 'text/html')
+        const dataNode = parsed.querySelector('script#cv-data[type="application/json"]') || parsed.getElementById('cv-data')
+        if (!dataNode) throw new Error('Aucun bloc #cv-data trouvé dans ce fichier.')
+        return validateCv(JSON.parse(dataNode.textContent))
+      }
+
+      function readSavedDraft() {
+        try {
+          const saved = localStorage.getItem(draftKey)
+          return saved ? validateCv(JSON.parse(saved)) : null
+        } catch {
+          return null
+        }
+      }
+
+      function updateButtons() {
+        const hasData = Boolean(cvData)
+        exportButton.disabled = !hasData
+        publishButton.disabled = !hasData || !sourceHtml
+      }
+
+      function persistDraft() {
+        if (!cvData) return
+        try {
+          localStorage.setItem(draftKey, JSON.stringify(cvData))
+          setStatus('Brouillon enregistré dans ce navigateur.')
+        } catch {
+          setStatus('Stockage local indisponible : exportez régulièrement votre JSON.', true)
+        }
+        updateButtons()
+      }
+
+      function changed() {
+        persistDraft()
+        renderPreview()
+      }
+
+      function field(parent, labelText, value, onInput, multiline = false, wide = false) {
+        const wrapper = node('label', `field${wide ? ' wide' : ''}`)
+        wrapper.append(node('span', 'field-label', labelText))
+        const control = node(multiline ? 'textarea' : 'input', `field-control${multiline ? ' textarea' : ''}`)
+        if (!multiline) control.type = 'text'
+        control.value = plain(value)
+        if (multiline) control.rows = 3
+        control.addEventListener('input', () => onInput(control.value))
+        wrapper.append(control)
+        parent.append(wrapper)
+        return control
+      }
+
+      function panelSection(id, title, description = '') {
+        const section = node('section', 'editor-section')
+        section.id = `section-${id}`
+        section.append(node('div', 'section-heading'))
+        const heading = section.firstElementChild
+        const copy = node('div')
+        copy.append(node('h2', '', title))
+        if (description) copy.append(node('p', '', description))
+        heading.append(copy)
+        editorRoot.append(section)
+        return { section, heading }
+      }
+
+      function buildStringList(parent, label, values, notify) {
+        const list = node('div', 'nested-list')
+        const top = node('div', 'nested-heading')
+        top.append(node('strong', '', label))
+        const addButton = node('button', 'button light', '＋ Ajouter')
+        addButton.type = 'button'
+        addButton.addEventListener('click', () => {
+          values.push('')
+          notify()
+          renderEditor()
+        })
+        top.append(addButton)
+        list.append(top)
+        if (!values.length) list.append(node('p', 'empty-list', 'Aucun élément.'))
+        values.forEach((value, index) => {
+          const row = node('div', 'nested-row')
+          const input = node('input', 'field-control')
+          input.type = 'text'
+          input.value = plain(value)
+          input.setAttribute('aria-label', `${label}, élément ${index + 1}`)
+          input.addEventListener('input', () => {
+            values[index] = input.value
+            notify()
+          })
+          row.append(input)
+          const actions = node('div', 'item-actions')
+          const moveUp = node('button', 'button light', '↑')
+          moveUp.type = 'button'
+          moveUp.title = 'Monter'
+          moveUp.setAttribute('aria-label', `Monter ${label.toLowerCase()} ${index + 1}`)
+          moveUp.disabled = index === 0
+          moveUp.addEventListener('click', () => {
+            ;[values[index - 1], values[index]] = [values[index], values[index - 1]]
+            notify()
+            renderEditor()
+          })
+          const moveDown = node('button', 'button light', '↓')
+          moveDown.type = 'button'
+          moveDown.title = 'Descendre'
+          moveDown.setAttribute('aria-label', `Descendre ${label.toLowerCase()} ${index + 1}`)
+          moveDown.disabled = index === values.length - 1
+          moveDown.addEventListener('click', () => {
+            ;[values[index + 1], values[index]] = [values[index], values[index + 1]]
+            notify()
+            renderEditor()
+          })
+          const remove = node('button', 'button danger', '×')
+          remove.type = 'button'
+          remove.title = 'Supprimer'
+          remove.setAttribute('aria-label', `Supprimer ${label.toLowerCase()} ${index + 1}`)
+          remove.addEventListener('click', () => {
+            values.splice(index, 1)
+            notify()
+            renderEditor()
+          })
+          actions.append(moveUp, moveDown, remove)
+          row.append(actions)
+          list.append(row)
+        })
+        parent.append(list)
+      }
+
+      function buildCollection(id, title, items, makeItem, drawItem) {
+        const collection = node('div', 'collection')
+        const { section, heading } = panelSection(id, title)
+        const addButton = node('button', 'button light', '＋ Ajouter')
+        addButton.type = 'button'
+        addButton.addEventListener('click', () => {
+          items.push(makeItem())
+          changed()
+          renderEditor()
+        })
+        heading.append(addButton)
+        items.forEach((item, index) => {
+          const card = node('article', 'collection-item')
+          const top = node('div', 'item-top')
+          top.append(node('span', 'item-count', `${title} · ${String(index + 1).padStart(2, '0')}`))
+          const actions = node('div', 'item-actions')
+          const up = node('button', 'button light', '↑')
+          up.type = 'button'
+          up.title = 'Monter'
+          up.setAttribute('aria-label', `Monter ${title.toLowerCase()} ${index + 1}`)
+          up.disabled = index === 0
+          up.addEventListener('click', () => {
+            ;[items[index - 1], items[index]] = [items[index], items[index - 1]]
+            changed()
+            renderEditor()
+          })
+          const down = node('button', 'button light', '↓')
+          down.type = 'button'
+          down.title = 'Descendre'
+          down.setAttribute('aria-label', `Descendre ${title.toLowerCase()} ${index + 1}`)
+          down.disabled = index === items.length - 1
+          down.addEventListener('click', () => {
+            ;[items[index + 1], items[index]] = [items[index], items[index + 1]]
+            changed()
+            renderEditor()
+          })
+          const remove = node('button', 'button danger', 'Supprimer')
+          remove.type = 'button'
+          remove.addEventListener('click', () => {
+            items.splice(index, 1)
+            changed()
+            renderEditor()
+          })
+          actions.append(up, down, remove)
+          top.append(actions)
+          card.append(top)
+          const fields = node('div', 'field-grid')
+          drawItem(fields, item, changed)
+          card.append(fields)
+          collection.append(card)
+        })
+        if (!items.length) collection.append(node('p', 'empty-list', 'Cette liste est vide.'))
+        section.append(collection)
+      }
+
+      function renderEditor() {
+        editorRoot.replaceChildren()
+        const tabs = document.querySelector('#section-tabs')
+        tabs.replaceChildren()
+        sectionDefinitions.forEach(([id, title]) => {
+          const tab = node('button', 'tab-button', title)
+          tab.type = 'button'
+          tab.addEventListener('click', () => document.querySelector(`#section-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
+          tabs.append(tab)
+        })
+        if (!cvData) {
+          const empty = node('section', 'editor-section')
+          empty.append(node('h2', '', 'Aucun CV chargé'))
+          empty.append(node('p', 'field-hint', 'Utilisez « Charger index.html » ou importez un fichier JSON.'))
+          editorRoot.append(empty)
+          updateButtons()
+          renderPreview()
+          return
+        }
+
+        const { section: identitySection } = panelSection('identity', 'En-tête', 'Nom, titre visé, accroche et mobilité.')
+        const identityFields = node('div', 'field-grid')
+        field(identityFields, 'Nom', cvData.identity.name, (value) => { cvData.identity.name = value; changed() })
+        field(identityFields, 'Titre visé', cvData.identity.target, (value) => { cvData.identity.target = value; changed() }, true, true)
+        field(identityFields, 'Phrase d’accroche', cvData.identity.tagline, (value) => { cvData.identity.tagline = value; changed() }, true, true)
+        field(identityFields, 'Localisation', cvData.identity.location, (value) => { cvData.identity.location = value; changed() })
+        field(identityFields, 'Mobilité', cvData.identity.mobility, (value) => { cvData.identity.mobility = value; changed() })
+        field(identityFields, 'URL publique du CV', cvData.publicUrl, (value) => { cvData.publicUrl = value; changed() }, false, true)
+        identityFields.append(node('p', 'field-hint wide', 'URL HTTPS où cette version sera hébergée ; elle sert à générer le QR code partageable.'))
+        identitySection.append(identityFields)
+        const highlightFields = node('div', 'field-grid')
+        highlightFields.append(node('p', 'field-hint', 'Badges visibles sous le titre'))
+        cvData.highlights.forEach((highlight, index) => {
+          field(highlightFields, `Badge ${index + 1}`, highlight, (value) => { cvData.highlights[index] = value; changed() }, false, true)
+        })
+        identitySection.append(highlightFields)
+        const photoArea = node('div', 'nested-list')
+        const photoHeading = node('div', 'nested-heading')
+        photoHeading.append(node('strong', '', 'Photo de profil'))
+        photoArea.append(photoHeading)
+        const photoTools = node('div', 'photo-tools')
+        if (cvData.identity.photo && safeImagePattern.test(cvData.identity.photo)) {
+          const thumb = node('img', 'photo-thumb')
+          thumb.src = cvData.identity.photo
+          thumb.alt = `Aperçu de la photo de ${plain(cvData.identity.name)}`
+          photoTools.append(thumb)
+        } else {
+          photoTools.append(node('div', 'photo-thumb'))
+        }
+        const photoActions = node('div', 'photo-actions')
+        const photoInput = node('input', 'photo-input')
+        photoInput.type = 'file'
+        photoInput.accept = 'image/png,image/jpeg,image/webp,image/avif'
+        photoInput.setAttribute('aria-label', 'Choisir une photo de profil')
+        const choosePhoto = node('button', 'button light', 'Choisir une image')
+        choosePhoto.type = 'button'
+        choosePhoto.addEventListener('click', () => photoInput.click())
+        photoInput.addEventListener('change', async () => {
+          const file = photoInput.files && photoInput.files[0]
+          if (!file) return
+          try {
+            setStatus('Compression de la photo…')
+            cvData.identity.photo = await compressPhoto(file)
+            persistDraft()
+            renderEditor()
+            renderPreview()
+          } catch (error) {
+            setStatus(error.message || 'Impossible de traiter cette image.', true)
+          }
+        })
+        photoActions.append(choosePhoto, photoInput)
+        if (cvData.identity.photo) {
+          const removePhoto = node('button', 'button danger', 'Retirer')
+          removePhoto.type = 'button'
+          removePhoto.addEventListener('click', () => {
+            cvData.identity.photo = ''
+            changed()
+            renderEditor()
+          })
+          photoActions.append(removePhoto)
+        }
+        photoTools.append(photoActions)
+        photoArea.append(photoTools)
+        photoArea.append(node('p', 'field-hint', 'Redimensionnement max. 400 × 400 px, conversion WebP/JPEG, stockée dans les données du CV.'))
+        identitySection.append(photoArea)
+
+        const profile = panelSection('profile', 'Profil', 'Un paragraphe de présentation.').section
+        field(profile, 'Texte du profil', cvData.profile, (value) => { cvData.profile = value; changed() }, true, true)
+
+        buildCollection('projects', 'Projets', cvData.projects, () => ({ year: '', title: '', focus: '', organization: '', details: [] }), (container, item, notify) => {
+          field(container, 'Année', item.year, (value) => { item.year = value; notify() })
+          field(container, 'Intitulé', item.title, (value) => { item.title = value; notify() }, false, true)
+          field(container, 'Domaine', item.focus, (value) => { item.focus = value; notify() })
+          field(container, 'Cadre / organisme', item.organization, (value) => { item.organization = value; notify() }, false, true)
+          buildStringList(container, 'Missions et résultats', item.details, notify)
+        })
+
+        buildCollection('experience', 'Expériences', cvData.experience, () => ({ role: '', organization: '', location: '', dates: '', details: [] }), (container, item, notify) => {
+          field(container, 'Poste', item.role, (value) => { item.role = value; notify() }, false, true)
+          field(container, 'Organisation', item.organization, (value) => { item.organization = value; notify() })
+          field(container, 'Lieu', item.location, (value) => { item.location = value; notify() })
+          field(container, 'Dates', item.dates, (value) => { item.dates = value; notify() })
+          buildStringList(container, 'Missions et résultats', item.details, notify)
+        })
+
+        buildCollection('education', 'Formation', cvData.education, () => ({ degree: '', school: '', dates: '', distinction: '', details: '' }), (container, item, notify) => {
+          field(container, 'Diplôme', item.degree, (value) => { item.degree = value; notify() }, false, true)
+          field(container, 'Établissement', item.school, (value) => { item.school = value; notify() }, false, true)
+          field(container, 'Dates', item.dates, (value) => { item.dates = value; notify() })
+          field(container, 'Mention', item.distinction || '', (value) => { item.distinction = value; notify() })
+          field(container, 'Détails', item.details, (value) => { item.details = value; notify() }, true, true)
+        })
+
+        buildCollection('skills', 'Compétences', cvData.skills, () => ({ category: '', level: '', items: [] }), (container, item, notify) => {
+          field(container, 'Catégorie', item.category, (value) => { item.category = value; notify() }, false, true)
+          field(container, 'Niveau', item.level, (value) => { item.level = value; notify() })
+          buildStringList(container, 'Compétences', item.items, notify)
+        })
+
+        buildCollection('languages', 'Langues', cvData.languages, () => ({ name: '', level: '', detail: '' }), (container, item, notify) => {
+          field(container, 'Langue', item.name, (value) => { item.name = value; notify() })
+          field(container, 'Niveau', item.level, (value) => { item.level = value; notify() })
+          field(container, 'Précisions', item.detail || '', (value) => { item.detail = value; notify() }, false, true)
+        })
+
+        buildCollection('interests', 'Centres d’intérêt', cvData.interests, () => ({ title: '', detail: '' }), (container, item, notify) => {
+          field(container, 'Intitulé', item.title, (value) => { item.title = value; notify() })
+          field(container, 'Détail', item.detail, (value) => { item.detail = value; notify() }, true, true)
+        })
+
+        const contact = panelSection('contact', 'Contact', 'Coordonnée affichée dans le CV.').section
+        field(contact, 'Adresse e-mail', cvData.identity.email, (value) => { cvData.identity.email = value; changed() }, false, true)
+        updateButtons()
+        renderPreview()
+      }
+
+      function previewSection(parent, title) {
+        const section = node('section', 'resume-section')
+        section.append(node('h3', '', title))
+        parent.append(section)
+        return section
+      }
+
+      function previewEntry(parent, title, subtitle, details) {
+        const entry = node('article', 'resume-entry')
+        entry.append(node('h4', '', title))
+        if (subtitle) entry.append(node('p', '', subtitle))
+        if (Array.isArray(details) && details.length) {
+          const list = node('ul')
+          details.forEach((detail) => list.append(node('li', '', detail)))
+          entry.append(list)
+        } else if (typeof details === 'string' && details) {
+          entry.append(node('p', '', details))
+        }
+        parent.append(entry)
+      }
+
+      function renderPreview() {
+        previewRoot.replaceChildren()
+        if (!cvData) {
+          const empty = node('div', 'preview-empty', 'Chargez votre fichier index.html ou importez une sauvegarde JSON pour afficher l’aperçu.')
+          previewRoot.append(empty)
+          return
+        }
+        const hero = node('header', 'resume-hero')
+        const hasPhoto = Boolean(cvData.identity.photo && safeImagePattern.test(cvData.identity.photo))
+        const layout = node('div', `resume-layout ${hasPhoto ? 'with-photo' : 'no-photo'}`)
+        const copy = node('div', 'resume-copy-column')
+        const nameRow = node('div', 'resume-name-row')
+        nameRow.append(node('h2', 'resume-name', cvData.identity.name))
+        copy.append(nameRow)
+        copy.append(node('p', 'resume-target', cvData.identity.target))
+        copy.append(node('p', 'resume-tagline', cvData.identity.tagline))
+        const badges = node('ul', 'resume-badges')
+        cvData.highlights.forEach((highlight) => badges.append(node('li', '', highlight)))
+        copy.append(badges)
+        const email = node('a', 'resume-email', cvData.identity.email)
+        email.href = `mailto:${encodeURIComponent(plain(cvData.identity.email))}`
+        copy.append(email)
+        layout.append(copy)
+        if (hasPhoto) {
+          const frame = node('div', 'resume-photo-frame')
+          const photo = node('img', 'resume-photo')
+          photo.src = cvData.identity.photo
+          photo.alt = `Portrait de ${plain(cvData.identity.name)}`
+          frame.append(photo)
+          layout.append(frame)
+        }
+        hero.append(layout)
+        previewRoot.append(hero)
+
+        const profile = previewSection(previewRoot, cvData.sections.profile)
+        profile.append(node('p', 'resume-copy', cvData.profile))
+        const projects = previewSection(previewRoot, cvData.sections.projects)
+        cvData.projects.forEach((item) => previewEntry(projects, item.title, `${item.year} · ${item.focus} · ${item.organization}`, item.details))
+        const experience = previewSection(previewRoot, cvData.sections.experience)
+        cvData.experience.forEach((item) => previewEntry(experience, item.role, `${item.organization}${item.location ? ` · ${item.location}` : ''} · ${item.dates}`, item.details))
+        const education = previewSection(previewRoot, cvData.sections.education)
+        cvData.education.forEach((item) => previewEntry(education, item.degree, `${item.school} · ${item.dates}${item.distinction ? ` · ${item.distinction}` : ''}`, item.details))
+        const skills = previewSection(previewRoot, cvData.sections.skills)
+        cvData.skills.forEach((item) => {
+          const entry = node('article', 'resume-entry')
+          entry.append(node('h4', '', item.category))
+          entry.append(node('span', 'resume-level', item.level))
+          const list = node('ul', 'resume-skills')
+          item.items.forEach((skill) => list.append(node('li', '', skill)))
+          entry.append(list)
+          skills.append(entry)
+        })
+        const languages = previewSection(previewRoot, cvData.sections.languages)
+        cvData.languages.forEach((item) => previewEntry(languages, item.name, `${item.level}${item.detail ? ` · ${item.detail}` : ''}`))
+        const interests = previewSection(previewRoot, cvData.sections.interests)
+        cvData.interests.forEach((item) => previewEntry(interests, item.title, item.detail))
+        const contact = previewSection(previewRoot, cvData.sections.contact)
+        const contactLink = node('a', 'resume-email', cvData.identity.email)
+        contactLink.href = `mailto:${encodeURIComponent(plain(cvData.identity.email))}`
+        contact.append(contactLink)
+      }
+
+      async function compressPhoto(file) {
+        const supportedTypes = ['image/jpeg', 'image/png', 'image/webp', 'image/avif']
+        if (!supportedTypes.includes(file.type)) throw new Error('Choisissez une image JPEG, PNG, WebP ou AVIF.')
+        if (file.size > 15 * 1024 * 1024) throw new Error('Cette image dépasse la limite de 15 Mo.')
+        if (typeof createImageBitmap !== 'function') throw new Error('Ce navigateur ne permet pas de compresser cette image.')
+        const bitmap = await createImageBitmap(file)
+        const scale = Math.min(1, 400 / Math.max(bitmap.width, bitmap.height))
+        const canvas = document.createElement('canvas')
+        canvas.width = Math.max(1, Math.round(bitmap.width * scale))
+        canvas.height = Math.max(1, Math.round(bitmap.height * scale))
+        const context = canvas.getContext('2d')
+        if (!context) throw new Error('Impossible de créer une image compressée.')
+        context.drawImage(bitmap, 0, 0, canvas.width, canvas.height)
+        bitmap.close()
+        let dataUrl = canvas.toDataURL('image/webp', 0.8)
+        if (!dataUrl.startsWith('data:image/webp;base64,')) dataUrl = canvas.toDataURL('image/jpeg', 0.82)
+        return dataUrl
+      }
+
+      function downloadFile(content, type, filename) {
+        const url = URL.createObjectURL(new Blob([content], { type }))
+        const link = node('a')
+        link.href = url
+        link.download = filename
+        document.body.append(link)
+        link.click()
+        link.remove()
+        window.setTimeout(() => URL.revokeObjectURL(url), 1000)
+      }
+
+      async function loadSourceText(html, useDraft = false) {
+        const sourceData = readCvFromHtml(html)
+        sourceHtml = html
+        const saved = useDraft ? readSavedDraft() : null
+        cvData = saved || sourceData
+        renderEditor()
+        if (saved) setStatus('Brouillon local restauré. Publiez pour télécharger index.html.')
+        else setStatus('CV chargé. Vos modifications seront enregistrées dans ce navigateur.')
+        updateButtons()
+      }
+
+      document.querySelector('#load-source').addEventListener('click', () => document.querySelector('#source-file').click())
+      document.querySelector('#source-file').addEventListener('change', async (event) => {
+        const file = event.target.files && event.target.files[0]
+        if (!file) return
+        try {
+          await loadSourceText(await file.text())
+          persistDraft()
+        } catch (error) {
+          setStatus(error.message || 'Impossible de lire ce fichier HTML.', true)
+        }
+        event.target.value = ''
+      })
+
+      document.querySelector('#import-json').addEventListener('click', () => document.querySelector('#json-file').click())
+      document.querySelector('#json-file').addEventListener('change', async (event) => {
+        const file = event.target.files && event.target.files[0]
+        if (!file) return
+        try {
+          cvData = validateCv(JSON.parse(await file.text()))
+          renderEditor()
+          persistDraft()
+          setStatus(sourceHtml ? 'Sauvegarde importée. Aperçu actualisé.' : 'JSON importé. Chargez index.html pour activer Publier.')
+        } catch (error) {
+          setStatus(error.message || 'Ce fichier JSON ne peut pas être importé.', true)
+        }
+        event.target.value = ''
+      })
+
+      document.querySelector('#export-json').addEventListener('click', () => {
+        if (!cvData) return
+        downloadFile(safeJson(cvData), 'application/json;charset=utf-8', 'edgar-giraud-cv.json')
+        setStatus('Sauvegarde JSON téléchargée.')
+      })
+
+      publishButton.addEventListener('click', () => {
+        if (!cvData || !sourceHtml) return
+        try {
+          const parsed = new DOMParser().parseFromString(sourceHtml, 'text/html')
+          const dataNode = parsed.querySelector('script#cv-data[type="application/json"]') || parsed.getElementById('cv-data')
+          if (!dataNode) throw new Error('Le bloc #cv-data n’existe plus dans index.html.')
+          dataNode.textContent = safeJson(cvData)
+          const doctype = parsed.doctype ? '<!doctype html>\n' : ''
+          downloadFile(`${doctype}${parsed.documentElement.outerHTML}\n`, 'text/html;charset=utf-8', 'index.html')
+          setStatus('index.html téléchargé, prêt à remplacer celui du projet.')
+        } catch (error) {
+          setStatus(error.message || 'Impossible de générer index.html.', true)
+        }
+      })
+
+      document.querySelector('#toggle-preview').addEventListener('click', (event) => {
+        printPreviewVisible = !printPreviewVisible
+        previewPanel.classList.toggle('preview-hidden', !printPreviewVisible)
+        event.currentTarget.textContent = printPreviewVisible ? 'Masquer l’aperçu' : 'Afficher l’aperçu'
+        event.currentTarget.setAttribute('aria-expanded', String(printPreviewVisible))
+      })
+      document.querySelector('#show-preview').addEventListener('click', () => {
+        printPreviewVisible = true
+        previewPanel.classList.remove('preview-hidden')
+        document.querySelector('#toggle-preview').textContent = 'Masquer l’aperçu'
+        document.querySelector('#toggle-preview').setAttribute('aria-expanded', 'true')
+        previewPanel.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      })
+
+      sectionDefinitions.forEach(([id, label]) => {
+        const tab = node('button', 'tab-button', label)
+        tab.type = 'button'
+        tab.addEventListener('click', () => document.querySelector(`#section-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
+        document.querySelector('#section-tabs').append(tab)
+      })
+
+      async function initialize() {
+        const saved = readSavedDraft()
+        if (location.protocol === 'http:' || location.protocol === 'https:') {
+          try {
+            const response = await fetch(new URL('./index.html', location.href), { cache: 'no-store' })
+            if (!response.ok) throw new Error('Fichier index.html introuvable.')
+            await loadSourceText(await response.text(), true)
+            return
+          } catch (error) {
+            if (!saved) setStatus('Lecture automatique impossible. Sélectionnez index.html manuellement.', true)
+          }
+        }
+        if (saved) {
+          cvData = saved
+          renderEditor()
+          setStatus('Brouillon local restauré. Chargez index.html pour pouvoir publier.')
+        } else {
+          renderEditor()
+          setStatus('Sélectionnez index.html ou importez un JSON pour commencer.')
+        }
+      }
+
+      initialize()
+    })()
+  </script>
+</body>
+</html>
